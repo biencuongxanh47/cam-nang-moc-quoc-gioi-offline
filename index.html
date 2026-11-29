@@ -19,6 +19,39 @@
   <script src="app.js" defer></script>
 
   <style>
+    /* NỀN RỪNG NÚI - CHỈ ÁP DỤNG TRANG CHỦ */
+    body {
+      background:
+        linear-gradient(
+          rgba(8, 43, 29, 0.48),
+          rgba(8, 43, 29, 0.58)
+        ),
+        url("assets/bg-rung-nui.jpg") center center / cover fixed no-repeat;
+    }
+
+    .site-header {
+      background: rgba(9, 65, 43, 0.88);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+    }
+
+    .container {
+      position: relative;
+    }
+
+    .section,
+    .hero,
+    .guide-panel {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+    }
+
+    .site-footer {
+      background: rgba(9, 65, 43, 0.9);
+      color: #fff;
+    }
+
     .quick-guide {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -287,7 +320,6 @@
     }
 
     /* ALBUM ẢNH HOẠT ĐỘNG */
-
     .album-section {
       margin-top: 28px;
     }
@@ -663,6 +695,13 @@
       .home-map-lightbox .map-frame,
       .home-map-lightbox .map-frame > img {
         max-height: 88vh;
+      }
+    }
+
+    /* ĐIỆN THOẠI: NỀN CỐ ĐỊNH ĐỂ HẠN CHẾ GIẬT */
+    @media (max-width: 768px) {
+      body {
+        background-attachment: scroll;
       }
     }
   </style>
