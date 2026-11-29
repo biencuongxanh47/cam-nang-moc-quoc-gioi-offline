@@ -6,7 +6,70 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mốc quốc giới số 47 | Cẩm nang</title>
 <link rel="stylesheet" href="../styles.css">
+
+<style>
+  /* Khu vực thuyết minh */
+  .audio-settings {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 12px 0 20px;
+    padding: 12px;
+    background: #f0f5f1;
+    border-radius: 8px;
+  }
+
+  .audio-settings label {
+    font-weight: 600;
+    color: #245b3b;
+  }
+
+  .audio-settings select {
+    padding: 7px 10px;
+    border: 1px solid #b7c9bc;
+    border-radius: 6px;
+    background: #fff;
+    color: #245b3b;
+  }
+
+  .audio-status {
+    width: 100%;
+    margin: 4px 0 0;
+    color: #52675a;
+    font-size: 13px;
+  }
+
+  .audio-error {
+    color: #a33b2b;
+  }
+
+  .audio-panel {
+    margin: 12px 0 16px;
+    padding: 12px;
+    background: #f0f5f1;
+    border-left: 4px solid #245b3b;
+    border-radius: 8px;
+  }
+
+  .audio-heading {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 9px;
+    color: #245b3b;
+    font-weight: 700;
+    font-size: 14px;
+  }
+
+  .audio-panel audio {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+  }
+</style>
 </head>
+
 <body>
 <header class="site-header">
 <div class="brand">CẨM NANG ĐIỆN TỬ KHU VỰC BIÊN GIỚI</div>
@@ -28,28 +91,88 @@ Mốc quốc giới số 47
 
 <p class="notice">Tìm hiểu lịch sử hình thành, quá trình phân giới, cắm mốc và ý nghĩa của mốc quốc giới số 47 trong công tác quản lý, bảo vệ chủ quyền lãnh thổ, an ninh biên giới quốc gia.</p>
 
-<section class='panel'>
+<!-- CÀI ĐẶT THUYẾT MINH -->
+<div class="audio-settings">
+  <label for="audio-speed">Tốc độ thuyết minh:</label>
+
+  <select id="audio-speed">
+    <option value="0.75">0.75x</option>
+    <option value="1" selected>1.0x</option>
+    <option value="1.25">1.25x</option>
+    <option value="1.5">1.5x</option>
+  </select>
+
+  <p class="audio-status" id="audio-status" aria-live="polite">
+    Chọn nút phát tại từng phần để nghe thuyết minh.
+  </p>
+</div>
+
+<section class="panel">
 <h2>1. Khái quát</h2>
+
+<div class="audio-panel">
+  <div class="audio-heading">
+    🔊 Thuyết minh phần 1 – Khái quát
+  </div>
+  <audio class="section-audio" controls preload="none">
+    <source src="../assets/audio/moc-47-01.mp3" type="audio/mpeg">
+    Trình duyệt của bạn không hỗ trợ phát âm thanh.
+  </audio>
+</div>
+
 <p>Cột mốc số 47 là cột mốc đôi, gồm một cột mốc được xây dựng trên lãnh thổ Việt Nam và một cột mốc tương ứng trên lãnh thổ Campuchia. Hai cột mốc được bố trí tại khu vực suối Đắk Đam, là một trong những vị trí mốc trên tuyến biên giới tỉnh Đắk Lắk.</p>
 </section>
 
-<section class='panel'>
+<section class="panel">
 <h2>2. Quá trình phân giới, cắm mốc</h2>
+
+<div class="audio-panel">
+  <div class="audio-heading">
+    🔊 Thuyết minh phần 2 – Quá trình phân giới, cắm mốc
+  </div>
+  <audio class="section-audio" controls preload="none">
+    <source src="../assets/audio/moc-47-02.mp3" type="audio/mpeg">
+    Trình duyệt của bạn không hỗ trợ phát âm thanh.
+  </audio>
+</div>
+
 <p>Công tác phân giới, cắm mốc trên tuyến biên giới Việt Nam – Campuchia được triển khai trên cơ sở các hiệp định, hiệp ước và thỏa thuận giữa hai Nhà nước.</p>
 <p>Tại đoạn biên giới thuộc tỉnh Đắk Lắk, công tác phân giới, cắm mốc được triển khai trên thực địa từ năm 2007. Theo thỏa thuận giữa hai bên, tuyến biên giới tỉnh Đắk Lắk – tỉnh Mondulkiri có hệ thống gồm 07 cột mốc, từ mốc 41 đến mốc 47, tại 11 vị trí mốc.</p>
 <p>Khu vực cột mốc 47 là đoạn biên giới đi qua suối Đắk Đam. Theo đặc điểm của đoạn biên giới sông, suối, đường biên giới được xác định theo trung tuyến của dòng chảy chính. Do điều kiện địa hình, dòng suối và yêu cầu bảo đảm vị trí, hai bên thống nhất xây dựng mốc đôi, gồm một cột mốc trên lãnh thổ Việt Nam và một cột mốc trên lãnh thổ Campuchia.</p>
 <p>Cột mốc số 47 được cắm trên thực địa ngày 24/7/2007, góp phần hoàn thiện hệ thống dấu hiệu đường biên giới tại khu vực này.</p>
 </section>
 
-<section class='panel'>
+<section class="panel">
 <h2>3. Lịch sử cột mốc 47</h2>
+
+<div class="audio-panel">
+  <div class="audio-heading">
+    🔊 Thuyết minh phần 3 – Lịch sử cột mốc 47
+  </div>
+  <audio class="section-audio" controls preload="none">
+    <source src="../assets/audio/moc-47-03.mp3" type="audio/mpeg">
+    Trình duyệt của bạn không hỗ trợ phát âm thanh.
+  </audio>
+</div>
+
 <p>Cột mốc số 47 được hình thành trong quá trình phân giới, cắm mốc trên tuyến biên giới Việt Nam – Campuchia thuộc tỉnh Đắk Lắk.</p>
 <p>Do đường biên giới tại khu vực này đi theo suối Đắk Đam, việc bố trí mốc đôi được lựa chọn phù hợp với đặc điểm địa hình và phương thức xác định đường biên giới trên đoạn sông, suối.</p>
 <p>Cột mốc phía Việt Nam được giao cho Đồn Biên phòng Yok Đôn quản lý, bảo vệ. Từ khi xây dựng, cán bộ, chiến sĩ đơn vị phối hợp với lực lượng bảo vệ biên giới Campuchia, cấp ủy, chính quyền địa phương và nhân dân tham gia quản lý, bảo vệ, giữ gìn an toàn, nguyên vẹn dấu hiệu đường biên giới.</p>
 </section>
 
-<section class='panel'>
+<section class="panel">
 <h2>4. Đặc điểm cột mốc</h2>
+
+<div class="audio-panel">
+  <div class="audio-heading">
+    🔊 Thuyết minh phần 4 – Đặc điểm cột mốc
+  </div>
+  <audio class="section-audio" controls preload="none">
+    <source src="../assets/audio/moc-47-04.mp3" type="audio/mpeg">
+    Trình duyệt của bạn không hỗ trợ phát âm thanh.
+  </audio>
+</div>
+
 <p>Cột mốc số 47 là mốc trung (mốc B), gồm thân mốc và đế mốc.</p>
 <p>Thân mốc được chế tác bằng đá hoa cương nguyên khối, cao 1,65 m; phần nổi trên mặt đế cao 1,2 m, phần chìm dưới mặt đế cao 0,45 m, có khối lượng khoảng 418,5 kg.</p>
 <p>Phần đỉnh mốc có dạng hình chóp. Tâm mốc được xác định tại điểm cuối của chóp nhọn trên đỉnh mốc, là điểm xác định trung tuyến của đoạn biên giới đi theo sông, suối.</p>
@@ -57,8 +180,19 @@ Mốc quốc giới số 47
 <p>Đế mốc được làm bằng bê tông cốt thép, có chiều cao 1 m, trong đó phần nổi trên mặt sân mốc cao 0,3 m và phần chìm dưới mặt sân cao 0,7 m.</p>
 </section>
 
-<section class='panel'>
+<section class="panel">
 <h2>5. Ý nghĩa của cột mốc 47</h2>
+
+<div class="audio-panel">
+  <div class="audio-heading">
+    🔊 Thuyết minh phần 5 – Ý nghĩa của cột mốc 47
+  </div>
+  <audio class="section-audio" controls preload="none">
+    <source src="../assets/audio/moc-47-05.mp3" type="audio/mpeg">
+    Trình duyệt của bạn không hỗ trợ phát âm thanh.
+  </audio>
+</div>
+
 <p>Cột mốc số 47 là dấu hiệu pháp lý, thực địa quan trọng của đường biên giới quốc gia tại khu vực suối Đắk Đam, góp phần xác định và khẳng định chủ quyền lãnh thổ của Việt Nam.</p>
 <p>Việc bố trí cột mốc đôi tại khu vực sông, suối thể hiện sự phù hợp giữa hệ thống dấu hiệu mốc giới với đặc điểm tự nhiên và phương thức xác định đường biên giới đã được hai bên thống nhất.</p>
 <p>Cột mốc số 47 đồng thời là biểu tượng trực quan về chủ quyền lãnh thổ, có giá trị trong tuyên truyền, giáo dục về biên giới quốc gia và trách nhiệm quản lý, bảo vệ đường biên, mốc giới; góp phần xây dựng tuyến biên giới Việt Nam – Campuchia hòa bình, hữu nghị, ổn định, hợp tác và phát triển.</p>
@@ -69,5 +203,60 @@ Mốc quốc giới số 47
 </main>
 
 <footer>Học cụ số trực quan về hệ thống mốc quốc giới tỉnh Đắk Lắk</footer>
+
+<script>
+  const audioPlayers = document.querySelectorAll(".section-audio");
+  const speedSelector = document.getElementById("audio-speed");
+  const audioStatus = document.getElementById("audio-status");
+
+  // Thiết lập tốc độ phát
+  function updatePlaybackSpeed() {
+    const speed = Number(speedSelector.value);
+
+    audioPlayers.forEach(audio => {
+      audio.playbackRate = speed;
+    });
+  }
+
+  speedSelector.addEventListener("change", updatePlaybackSpeed);
+  updatePlaybackSpeed();
+
+  // Khi phát một phần, tự động dừng các phần còn lại
+  audioPlayers.forEach((audio, index) => {
+
+    audio.addEventListener("play", () => {
+      audioPlayers.forEach((otherAudio, otherIndex) => {
+        if (otherIndex !== index) {
+          otherAudio.pause();
+        }
+      });
+
+      audioStatus.textContent =
+        "Đang phát thuyết minh phần " + (index + 1) + ".";
+
+      audioStatus.classList.remove("audio-error");
+    });
+
+    // Khi phát xong
+    audio.addEventListener("ended", () => {
+      audioStatus.textContent =
+        "Đã phát xong phần " + (index + 1) + ".";
+    });
+
+    // Khi không tìm thấy tệp âm thanh hoặc phát sinh lỗi
+    audio.addEventListener("error", () => {
+      audioStatus.textContent =
+        "Không thể tải âm thanh phần " + (index + 1) +
+        ". Vui lòng kiểm tra tệp MP3 trong thư mục assets/audio/.";
+
+      audioStatus.classList.add("audio-error");
+    });
+
+    // Áp dụng tốc độ đọc khi tải âm thanh
+    audio.addEventListener("loadedmetadata", () => {
+      audio.playbackRate = Number(speedSelector.value);
+    });
+  });
+</script>
 </body>
 </html>
