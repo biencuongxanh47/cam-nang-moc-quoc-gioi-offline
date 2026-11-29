@@ -6,7 +6,70 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Mốc quốc giới số 42 | Mô hình học cụ số mốc quốc giới</title>
   <link rel="stylesheet" href="../styles.css">
+
+  <style>
+    /* Khu vực thuyết minh */
+    .audio-settings {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 12px 0 20px;
+      padding: 12px;
+      background: #f0f5f1;
+      border-radius: 8px;
+    }
+
+    .audio-settings label {
+      font-weight: 600;
+      color: #245b3b;
+    }
+
+    .audio-settings select {
+      padding: 7px 10px;
+      border: 1px solid #b7c9bc;
+      border-radius: 6px;
+      background: #fff;
+      color: #245b3b;
+    }
+
+    .audio-status {
+      width: 100%;
+      margin: 4px 0 0;
+      color: #52675a;
+      font-size: 13px;
+    }
+
+    .audio-error {
+      color: #a33b2b;
+    }
+
+    .audio-panel {
+      margin-top: 14px;
+      padding: 12px;
+      background: #f0f5f1;
+      border-left: 4px solid #245b3b;
+      border-radius: 8px;
+    }
+
+    .audio-heading {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 9px;
+      color: #245b3b;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .audio-panel audio {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+    }
+  </style>
 </head>
+
 <body>
   <header class="site-header">
     <div class="brand">MÔ HÌNH HỌC CỤ SỐ MỐC QUỐC GIỚI</div>
@@ -30,37 +93,113 @@
       Tìm hiểu lịch sử hình thành, quá trình phân giới, cắm mốc và ý nghĩa của mốc quốc giới số 42 trong công tác quản lý, bảo vệ chủ quyền lãnh thổ, an ninh biên giới quốc gia.
     </p>
 
+    <!-- CÀI ĐẶT THUYẾT MINH -->
+    <div class="audio-settings">
+      <label for="audio-speed">Tốc độ thuyết minh:</label>
+
+      <select id="audio-speed">
+        <option value="0.75">0.75x</option>
+        <option value="1" selected>1.0x</option>
+        <option value="1.25">1.25x</option>
+        <option value="1.5">1.5x</option>
+      </select>
+
+      <p class="audio-status" id="audio-status" aria-live="polite">
+        Chọn nút phát tại từng phần để nghe thuyết minh.
+      </p>
+    </div>
+
+    <!-- PHẦN 1 -->
     <section class="panel">
       <h2>1. Khái quát</h2>
       <p>Cột mốc số 42 là một trong những cột mốc thuộc hệ thống mốc quốc giới trên tuyến biên giới tỉnh Đắk Lắk, góp phần xác định, đánh dấu đường biên giới trên thực địa, khẳng định chủ quyền lãnh thổ quốc gia và xây dựng tuyến biên giới hòa bình, hữu nghị, hợp tác.</p>
+
+      <div class="audio-panel">
+        <div class="audio-heading">
+          🔊 Thuyết minh phần 1 – Khái quát
+        </div>
+
+        <audio class="section-audio" controls preload="none">
+          <source src="../assets/audio/moc-42-01.mp3.wav" type="audio/wav">
+          Trình duyệt của bạn không hỗ trợ phát âm thanh.
+        </audio>
+      </div>
     </section>
 
+    <!-- PHẦN 2 -->
     <section class="panel">
       <h2>2. Quá trình phân giới, cắm mốc</h2>
       <p>Công tác phân giới, cắm mốc trên tuyến biên giới Việt Nam – Campuchia được triển khai trên cơ sở các hiệp định, hiệp ước và thỏa thuận giữa hai Nhà nước.</p>
       <p>Tại đoạn biên giới thuộc tỉnh Đắk Lắk, công tác phân giới, cắm mốc được triển khai trên thực địa từ năm 2007. Theo thỏa thuận giữa hai bên, đoạn biên giới Việt Nam – Campuchia thuộc tỉnh Đắk Lắk có hệ thống gồm 07 cột mốc, từ mốc 41 đến mốc 47, tại 11 vị trí mốc.</p>
       <p>Cột mốc số 42 được các lực lượng phân giới, cắm mốc của Việt Nam và Campuchia phối hợp khảo sát nhiều lần tại thực địa để xác định vị trí xây dựng. Sau khi thống nhất và được cơ quan có thẩm quyền của hai bên quyết định, vị trí cột mốc được xác lập theo hồ sơ, bản đồ phân giới, cắm mốc đã thống nhất.</p>
+
+      <div class="audio-panel">
+        <div class="audio-heading">
+          🔊 Thuyết minh phần 2 – Quá trình phân giới, cắm mốc
+        </div>
+
+        <audio class="section-audio" controls preload="none">
+          <source src="../assets/audio/moc-42-02.mp3.wav" type="audio/wav">
+          Trình duyệt của bạn không hỗ trợ phát âm thanh.
+        </audio>
+      </div>
     </section>
 
+    <!-- PHẦN 3 -->
     <section class="panel">
       <h2>3. Lịch sử cột mốc 42</h2>
       <p>Công trình cột mốc số 42 do Sở Xây dựng tỉnh Đắk Lắk làm chủ đầu tư.</p>
       <p>Cột mốc được khởi công ngày 22/01/2015, hoàn thành ngày 06/5/2015 và được bàn giao cho Đồn Biên phòng Cửa khẩu Đắk Ruê quản lý, bảo vệ.</p>
       <p>Từ khi được xây dựng, cột mốc số 42 được lực lượng Bộ đội Biên phòng phối hợp với lực lượng bảo vệ biên giới Campuchia quản lý, bảo vệ, góp phần giữ gìn nguyên vẹn dấu hiệu đường biên giới và xây dựng tuyến biên giới hòa bình, ổn định, hợp tác, phát triển.</p>
+
+      <div class="audio-panel">
+        <div class="audio-heading">
+          🔊 Thuyết minh phần 3 – Lịch sử cột mốc 42
+        </div>
+
+        <audio class="section-audio" controls preload="none">
+          <source src="../assets/audio/moc-42-03.mp3.wav" type="audio/wav">
+          Trình duyệt của bạn không hỗ trợ phát âm thanh.
+        </audio>
+      </div>
     </section>
 
+    <!-- PHẦN 4 -->
     <section class="panel">
       <h2>4. Đặc điểm cột mốc</h2>
       <p>Cột mốc số 42 là mốc trung (mốc B), gồm thân mốc và đế mốc.</p>
       <p>Thân mốc được chế tác bằng đá hoa cương nguyên khối, cao 1,65 m; phần nổi trên mặt đế cao 1,2 m, phần chìm trong mặt đế cao 0,45 m. Thân mốc có khối lượng khoảng 418,5 kg, dày 25 cm và rộng 35 cm. Phần đỉnh mốc có dạng hình chóp; tâm mốc được xác định tại điểm cuối của chóp nhọn, là điểm xác định đường biên giới đi qua.</p>
       <p>Hai mặt của mốc thể hiện tên quốc gia tương ứng: phía Việt Nam ghi “Việt Nam”, phía Campuchia ghi “Campuchia”, cùng số hiệu cột mốc và năm phân giới, cắm mốc theo quy định. Chữ và số được khắc chìm, sơn màu đỏ.</p>
       <p>Đế mốc có chiều cao 1 m, trong đó phần nổi trên mặt sân mốc cao 0,3 m và phần chìm dưới mặt sân cao 0,7 m.</p>
+
+      <div class="audio-panel">
+        <div class="audio-heading">
+          🔊 Thuyết minh phần 4 – Đặc điểm cột mốc
+        </div>
+
+        <audio class="section-audio" controls preload="none">
+          <source src="../assets/audio/moc-42-04.mp3.wav" type="audio/wav">
+          Trình duyệt của bạn không hỗ trợ phát âm thanh.
+        </audio>
+      </div>
     </section>
 
+    <!-- PHẦN 5 -->
     <section class="panel">
       <h2>5. Ý nghĩa của cột mốc 42</h2>
       <p>Cột mốc số 42 là một bộ phận của hệ thống mốc quốc giới trên tuyến biên giới Việt Nam – Campuchia, có ý nghĩa quan trọng trong công tác quản lý, bảo vệ đường biên giới quốc gia; đồng thời góp phần giáo dục, nâng cao nhận thức về chủ quyền lãnh thổ và trách nhiệm bảo vệ biên giới.</p>
       <p>Việc quản lý, bảo vệ an toàn, nguyên vẹn cột mốc số 42 gắn với nhiệm vụ xây dựng tuyến biên giới hòa bình, hữu nghị, hợp tác và phát triển, góp phần bảo vệ vững chắc độc lập, chủ quyền, toàn vẹn lãnh thổ và an ninh biên giới quốc gia.</p>
+
+      <div class="audio-panel">
+        <div class="audio-heading">
+          🔊 Thuyết minh phần 5 – Ý nghĩa của cột mốc 42
+        </div>
+
+        <audio class="section-audio" controls preload="none">
+          <source src="../assets/audio/moc-42-05.mp3.wav" type="audio/wav">
+          Trình duyệt của bạn không hỗ trợ phát âm thanh.
+        </audio>
+      </div>
     </section>
 
     <a class="button" href="../saban.html">← Quay lại sa bàn</a>
@@ -70,5 +209,60 @@
   <footer>
     Học cụ số trực quan về hệ thống mốc quốc giới tỉnh Đắk Lắk
   </footer>
+
+  <script>
+    const audioPlayers = document.querySelectorAll(".section-audio");
+    const speedSelector = document.getElementById("audio-speed");
+    const audioStatus = document.getElementById("audio-status");
+
+    // Thiết lập tốc độ phát
+    function updatePlaybackSpeed() {
+      const speed = Number(speedSelector.value);
+
+      audioPlayers.forEach(audio => {
+        audio.playbackRate = speed;
+      });
+    }
+
+    speedSelector.addEventListener("change", updatePlaybackSpeed);
+    updatePlaybackSpeed();
+
+    // Khi phát một phần, tự động dừng các phần còn lại
+    audioPlayers.forEach((audio, index) => {
+
+      audio.addEventListener("play", () => {
+        audioPlayers.forEach((otherAudio, otherIndex) => {
+          if (otherIndex !== index) {
+            otherAudio.pause();
+          }
+        });
+
+        audioStatus.textContent =
+          "Đang phát thuyết minh phần " + (index + 1) + ".";
+
+        audioStatus.classList.remove("audio-error");
+      });
+
+      // Khi phát xong
+      audio.addEventListener("ended", () => {
+        audioStatus.textContent =
+          "Đã phát xong phần " + (index + 1) + ".";
+      });
+
+      // Khi không tìm thấy tệp âm thanh hoặc phát sinh lỗi
+      audio.addEventListener("error", () => {
+        audioStatus.textContent =
+          "Không thể tải âm thanh phần " + (index + 1) +
+          ". Vui lòng kiểm tra tệp WAV trong thư mục assets/audio/.";
+
+        audioStatus.classList.add("audio-error");
+      });
+
+      // Áp dụng tốc độ đọc khi tải âm thanh
+      audio.addEventListener("loadedmetadata", () => {
+        audio.playbackRate = Number(speedSelector.value);
+      });
+    });
+  </script>
 </body>
 </html>
