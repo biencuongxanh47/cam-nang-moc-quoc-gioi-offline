@@ -107,6 +107,66 @@
       background: #166534;
     }
 
+    .vietnam-map-frame {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      border: 1px solid #d7e5d9;
+      border-radius: 14px;
+      background: #eef4e9;
+      box-shadow: 0 5px 18px rgba(20, 83, 45, 0.10);
+      line-height: 0;
+    }
+
+    .vietnam-map-frame > img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .vietnam-map-hotspot {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .vietnam-map-hotspot polygon {
+      fill: rgba(250, 204, 21, 0.02);
+      stroke: transparent;
+      stroke-width: 4;
+      vector-effect: non-scaling-stroke;
+      cursor: pointer;
+      transition: fill 0.2s ease, stroke 0.2s ease;
+    }
+
+    .vietnam-map-hotspot a:hover polygon,
+    .vietnam-map-hotspot a:focus-visible polygon {
+      fill: rgba(250, 204, 21, 0.22);
+      stroke: #facc15;
+    }
+
+    .vietnam-map-hotspot a:focus-visible {
+      outline: none;
+    }
+
+    .vietnam-map-open {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 10px 16px;
+      color: #fff;
+      background: #14532d;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .vietnam-map-open:hover {
+      background: #166534;
+    }
+
     .home-map-section {
       margin-top: 24px;
     }
@@ -620,64 +680,28 @@
 
   <main class="container">
     <section class="section home-map-section">
-      <h2>Sa bàn hệ thống mốc quốc giới</h2>
-      <p>Chạm vào vị trí cột mốc trên sa bàn để xem thông tin chi tiết.</p>
+      <h2>Bản đồ hành chính Việt Nam</h2>
+      <p>Chạm vào tỉnh Đắk Lắk được tô nổi bật trên bản đồ để khám phá sa bàn 3D hệ thống mốc quốc giới.</p>
 
-      <div class="map-frame">
+      <div class="vietnam-map-frame">
         <img
-          src="assets/sa-ban-3d.png"
-          alt="Sa bàn 3D hệ thống mốc quốc giới tỉnh Đắk Lắk"
+          src="assets/ban-do-34-tinh-dak-lak-noi-bat.png"
+          alt="Bản đồ hành chính 34 đơn vị cấp tỉnh Việt Nam, tỉnh Đắk Lắk được làm nổi bật"
           fetchpriority="high">
-
-        <div class="map-hotspots">
-          <a href="pages/moc-41.html"
-             aria-label="Mở thông tin mốc quốc giới số 41"
-             title="Mốc quốc giới số 41"
-             style="left:9%;top:4%;width:10%;height:17%"></a>
-
-          <a href="pages/moc-42.html"
-             aria-label="Mở thông tin mốc quốc giới số 42"
-             title="Mốc quốc giới số 42"
-             style="left:9%;top:23%;width:10%;height:17%"></a>
-
-          <a href="pages/moc-44.html"
-             aria-label="Mở thông tin mốc quốc giới số 44"
-             title="Mốc quốc giới số 44"
-             style="left:10%;top:42%;width:11%;height:17%"></a>
-
-          <a href="pages/moc-45.html"
-             aria-label="Mở thông tin mốc quốc giới số 45"
-             title="Mốc quốc giới số 45"
-             style="left:18%;top:59%;width:10%;height:17%"></a>
-
-          <a href="pages/moc-46.html"
-             aria-label="Mở thông tin mốc quốc giới số 46"
-             title="Mốc quốc giới số 46"
-             style="left:23%;top:72%;width:10%;height:17%"></a>
-
-          <a href="pages/moc-47.html"
-             aria-label="Mở thông tin mốc quốc giới số 47"
-             title="Mốc quốc giới số 47"
-             style="left:28%;top:84%;width:10%;height:15%"></a>
-        </div>
+        <svg class="vietnam-map-hotspot" viewBox="0 0 1000 1414" preserveAspectRatio="none" aria-label="Vùng tương tác tỉnh Đắk Lắk">
+          <a href="saban.html" aria-label="Chạm để mở sa bàn 3D tỉnh Đắk Lắk" title="Đắk Lắk – Mở sa bàn 3D">
+            <polygon points="684,925 677,912 679,909 675,908 672,904 673,893 671,892 671,884 667,883 668,879 672,877 672,872 668,868 666,861 660,862 657,869 649,875 634,874 630,871 626,873 624,878 631,879 632,887 637,893 636,903 629,907 628,915 622,919 607,916 592,891 577,886 539,891 533,899 526,923 531,934 556,934 562,949 562,953 559,956 567,959 567,964 561,968 563,973 581,985 586,985 594,979 600,979 604,975 620,975 622,960 627,958 635,960 639,951 638,947 649,937 654,936 660,930 673,929 675,927 679,931 683,930" />
+          </a>
+        </svg>
       </div>
-
-      <button
-        class="home-map-zoom-button"
-        type="button"
-        id="openHomeMapZoom"
-        aria-label="Phóng to sa bàn toàn màn hình">
-        <span aria-hidden="true">⛶</span>
-        Phóng to sa bàn
-      </button>
 
       <div class="map-hint">
-        <strong>Cách sử dụng:</strong>
-        Chạm vào vùng cột mốc trên sa bàn hoặc chọn số mốc bên dưới.
+        <strong>Hướng dẫn:</strong>
+        Chạm trực tiếp vào vùng tỉnh Đắk Lắk trên bản đồ để mở sa bàn 3D.
       </div>
 
-      <a class="map-open-page" href="saban.html">
-        Mở trang sa bàn riêng
+      <a class="vietnam-map-open" href="saban.html">
+        Mở sa bàn 3D tỉnh Đắk Lắk
       </a>
     </section>
 
@@ -970,66 +994,6 @@
     </div>
   </main>
 
-  <!-- CỬA SỔ PHÓNG TO SA BÀN TRÊN TRANG CHỦ -->
-  <div
-    class="home-map-lightbox"
-    id="homeMapLightbox"
-    role="dialog"
-    aria-modal="true"
-    aria-label="Sa bàn hệ thống mốc quốc giới phóng to"
-    aria-hidden="true">
-    <div class="home-map-lightbox-content">
-      <button
-        class="home-map-lightbox-close"
-        type="button"
-        id="closeHomeMapZoom"
-        aria-label="Đóng sa bàn phóng to">&times;</button>
-
-      <div class="map-frame">
-        <img
-          src="assets/sa-ban-3d.png"
-          alt="Sa bàn 3D hệ thống mốc quốc giới tỉnh Đắk Lắk">
-
-        <div class="map-hotspots">
-          <a href="pages/moc-41.html"
-             aria-label="Mở thông tin mốc quốc giới số 41"
-             title="Mốc quốc giới số 41"
-             style="left:9%;top:4%;width:10%;height:17%"></a>
-
-          <a href="pages/moc-42.html"
-             aria-label="Mở thông tin mốc quốc giới số 42"
-             title="Mốc quốc giới số 42"
-             style="left:9%;top:23%;width:10%;height:17%"></a>
-
-          <a href="pages/moc-44.html"
-             aria-label="Mở thông tin mốc quốc giới số 44"
-             title="Mốc quốc giới số 44"
-             style="left:10%;top:42%;width:11%;height:17%"></a>
-
-          <a href="pages/moc-45.html"
-             aria-label="Mở thông tin mốc quốc giới số 45"
-             title="Mốc quốc giới số 45"
-             style="left:18%;top:59%;width:10%;height:17%"></a>
-
-          <a href="pages/moc-46.html"
-             aria-label="Mở thông tin mốc quốc giới số 46"
-             title="Mốc quốc giới số 46"
-             style="left:23%;top:72%;width:10%;height:17%"></a>
-
-          <a href="pages/moc-47.html"
-             aria-label="Mở thông tin mốc quốc giới số 47"
-             title="Mốc quốc giới số 47"
-             style="left:28%;top:84%;width:10%;height:15%"></a>
-        </div>
-      </div>
-
-      <p class="home-map-lightbox-caption">
-        Chạm vào vị trí cột mốc để mở trang thông tin chi tiết.
-        Xoay ngang điện thoại để quan sát sa bàn rõ hơn.
-      </p>
-    </div>
-  </div>
-
   <footer class="site-footer">
     Bản quyền thuộc Bộ đội Biên phòng tỉnh Đắk Lắk
   </footer>
@@ -1099,42 +1063,6 @@
           });
       });
     }
-
-    // PHÓNG TO SA BÀN NGAY TRÊN TRANG CHỦ
-    (function () {
-      const lightbox = document.getElementById("homeMapLightbox");
-      const openButton = document.getElementById("openHomeMapZoom");
-      const closeButton = document.getElementById("closeHomeMapZoom");
-
-      if (!lightbox || !openButton || !closeButton) return;
-
-      function openMap() {
-        lightbox.classList.add("active");
-        lightbox.setAttribute("aria-hidden", "false");
-        document.body.classList.add("home-map-lightbox-open");
-        closeButton.focus();
-      }
-
-      function closeMap() {
-        lightbox.classList.remove("active");
-        lightbox.setAttribute("aria-hidden", "true");
-        document.body.classList.remove("home-map-lightbox-open");
-        openButton.focus();
-      }
-
-      openButton.addEventListener("click", openMap);
-      closeButton.addEventListener("click", closeMap);
-
-      lightbox.addEventListener("click", function (event) {
-        if (event.target === lightbox) closeMap();
-      });
-
-      document.addEventListener("keydown", function (event) {
-        if (event.key === "Escape" && lightbox.classList.contains("active")) {
-          closeMap();
-        }
-      });
-    })();
 
     // ALBUM: BẤM ẢNH ĐỂ XEM LỚN
     (function () {
