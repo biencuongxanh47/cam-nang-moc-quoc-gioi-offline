@@ -29,10 +29,28 @@
         url("./assets/bg-rung-nui.png") center center / cover fixed no-repeat;
     }
 
+    /* ĐỒNG BỘ ĐẦU TRANG CHỦ VỚI NỀN RỪNG NÚI CỦA TRANG SA BÀN */
     .site-header {
-      background: rgba(9, 65, 43, 0.88);
-      backdrop-filter: blur(5px);
-      -webkit-backdrop-filter: blur(5px);
+      position: relative;
+      background:
+        linear-gradient(
+          rgba(8, 43, 29, 0.76),
+          rgba(8, 43, 29, 0.84)
+        ),
+        url("./assets/bg-rung-nui.png") center 45% / cover no-repeat;
+      border-bottom: 3px solid #d9b96e;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+
+    .site-header .brand,
+    .site-header .subtitle {
+      color: #ffffff !important;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+    }
+
+    .site-header .nav a {
+      font-weight: 700;
     }
 
     .container {
