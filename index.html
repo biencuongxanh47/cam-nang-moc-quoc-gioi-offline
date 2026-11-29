@@ -337,9 +337,13 @@
       font-weight: 600;
     }
 
-    .quick-guide-button:focus-visible,
-    .guide-close:focus-visible,
     .map-open-page:focus-visible {
+      outline: 3px solid #eab308;
+      outline-offset: 3px;
+    }
+
+    .quick-guide-button:focus-visible,
+    .guide-close:focus-visible {
       outline: 3px solid #eab308;
       outline-offset: 3px;
     }
@@ -749,10 +753,39 @@
       }
     }
 
-    /* ĐIỆN THOẠI: NỀN CỐ ĐỊNH ĐỂ HẠN CHẾ GIẬT */
+    /* ĐIỆN THOẠI: TĂNG ĐỘ HIỂN THỊ ẢNH NỀN RỪNG NÚI */
     @media (max-width: 768px) {
       body {
         background-attachment: scroll;
+        background-image:
+          linear-gradient(
+            rgba(8, 43, 29, 0.30),
+            rgba(8, 43, 29, 0.38)
+          ),
+          url("./assets/bg-rung-nui.png");
+        background-position: center top;
+        background-size: cover;
+        background-repeat: no-repeat;
+      }
+
+      /* Làm khung nội dung trang chủ bớt đặc để lộ ảnh nền */
+      .section {
+        background: rgba(255, 255, 255, 0.86) !important;
+      }
+
+      /* Giữ riêng khung hướng dẫn đủ sáng để chữ dễ đọc */
+      .guide-panel {
+        background: rgba(245, 250, 246, 0.94) !important;
+      }
+
+      /* Giữ ảnh bản đồ và ảnh minh họa nguyên độ rõ */
+      .vietnam-map-frame,
+      .map-frame,
+      .album-item,
+      .vietnam-map-frame > img,
+      .map-frame > img,
+      .album-item img {
+        opacity: 1 !important;
       }
     }
   </style>
