@@ -1,5 +1,5 @@
 
-const CACHE_NAME = 'cam-nang-offline-v10';
+const CACHE_NAME = 'cam-nang-offline-v11';
 
 const FILES_TO_CACHE = [
   './',
@@ -23,6 +23,48 @@ const FILES_TO_CACHE = [
   './pages/moc-45.html',
   './pages/moc-46.html',
   './pages/moc-47.html',
+
+  // ÂM THANH THUYẾT MINH MỐC 41
+  './assets/audio/moc-41-01.mp3',
+  './assets/audio/moc-41-02.mp3',
+  './assets/audio/moc-41-03.mp3',
+  './assets/audio/moc-41-04.mp3',
+  './assets/audio/moc-41-05.mp3',
+
+  // ÂM THANH THUYẾT MINH MỐC 42
+  './assets/audio/moc-42-01.mp3.mp3',
+  './assets/audio/moc-42-02.mp3.mp3',
+  './assets/audio/moc-42-03.mp3.mp3',
+  './assets/audio/moc-42-04.mp3.mp3',
+  './assets/audio/moc-42-05.mp3.mp3',
+
+  // ÂM THANH THUYẾT MINH MỐC 44
+  './assets/audio/moc-44-01.mp3',
+  './assets/audio/moc-44-02.mp3',
+  './assets/audio/moc-44-03.mp3',
+  './assets/audio/moc-44-04.mp3',
+  './assets/audio/moc-44-05.mp3',
+
+  // ÂM THANH THUYẾT MINH MỐC 45
+  './assets/audio/moc-45-01.mp3',
+  './assets/audio/moc-45-02.mp3',
+  './assets/audio/moc-45-03.mp3',
+  './assets/audio/moc-45-04.mp3',
+  './assets/audio/moc-45-05.mp3',
+
+  // ÂM THANH THUYẾT MINH MỐC 46
+  './assets/audio/moc-46-01.mp3',
+  './assets/audio/moc-46-02.mp3',
+  './assets/audio/moc-46-03.mp3',
+  './assets/audio/moc-46-04.mp3',
+  './assets/audio/moc-46-05.mp3',
+
+  // ÂM THANH THUYẾT MINH MỐC 47
+  './assets/audio/moc-47-01.mp3',
+  './assets/audio/moc-47-02.mp3',
+  './assets/audio/moc-47-03.mp3',
+  './assets/audio/moc-47-04.mp3',
+  './assets/audio/moc-47-05.mp3',
 
   './documents/van-ban-hop-nhat-luat-bien-phong-viet-nam.pdf',
   './documents/van-ban-hop-nhat-luat-bien-gioi-quoc-gia.pdf'
