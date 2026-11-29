@@ -8,7 +8,132 @@
   <link rel="stylesheet" href="../styles.css">
 
   <style>
-    /* Khu vực thuyết minh */
+    /* NỀN RỪNG NÚI: CHỈ LÀM MỜ LỚP NỀN */
+    body {
+      position: relative;
+      isolation: isolate;
+      background: transparent !important;
+      color: #172b20;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: -8px;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        linear-gradient(
+          rgba(8, 43, 29, 0.24),
+          rgba(8, 43, 29, 0.30)
+        ),
+        url("../assets/bg-rung-nui.png");
+      background-position: center center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      filter: blur(3px);
+      transform: scale(1.02);
+    }
+
+    /* ĐẦU TRANG */
+    .site-header {
+      background:
+        linear-gradient(
+          rgba(8, 43, 29, 0.58),
+          rgba(8, 43, 29, 0.72)
+        ),
+        url("../assets/bg-rung-nui.png") center 45% / cover no-repeat !important;
+      border-bottom: 3px solid #d9b96e;
+    }
+
+    .site-header .brand,
+    .site-header .subtitle {
+      color: #ffffff !important;
+      opacity: 1 !important;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+    }
+
+    .site-header nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .site-header nav a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 9px 17px;
+      color: #123d28 !important;
+      background: #facc15 !important;
+      border: 2px solid #d6a900;
+      border-radius: 9px;
+      font-weight: 800 !important;
+      text-decoration: none !important;
+      text-shadow: none !important;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.16);
+      opacity: 1 !important;
+    }
+
+    .site-header nav a:hover,
+    .site-header nav a:focus-visible {
+      color: #102d1e !important;
+      background: #eab308 !important;
+      border-color: #b88e00;
+      outline: 3px solid rgba(250, 204, 21, 0.35);
+      outline-offset: 2px;
+    }
+
+    /* TIÊU ĐỀ VÀ LỜI DẪN */
+    .container > h1,
+    .container > .notice {
+      box-sizing: border-box;
+      padding: 12px 16px;
+      background: rgba(255, 255, 255, 0.94) !important;
+      color: #172b20 !important;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+
+    .container > h1 {
+      margin-top: 14px;
+      margin-bottom: 12px;
+      font-weight: 800 !important;
+      color: #123d28 !important;
+    }
+
+    .container > .notice {
+      line-height: 1.7;
+    }
+
+    /* CÁC KHUNG NỘI DUNG */
+    .panel {
+      box-sizing: border-box;
+      background: rgba(255, 255, 255, 0.95) !important;
+      color: #172b20 !important;
+      opacity: 1 !important;
+      filter: none !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      border: 1px solid rgba(215, 229, 217, 0.95);
+      border-radius: 12px;
+    }
+
+    .panel h2 {
+      color: #14532d !important;
+      font-weight: 800 !important;
+    }
+
+    .panel p {
+      color: #172b20 !important;
+      font-weight: 600 !important;
+      line-height: 1.75;
+    }
+
+    /* KHU VỰC THUYẾT MINH */
     .audio-settings {
       display: flex;
       align-items: center;
@@ -16,12 +141,14 @@
       gap: 10px;
       margin: 12px 0 20px;
       padding: 12px;
-      background: #f0f5f1;
+      background: rgba(245, 250, 246, 0.97) !important;
+      color: #172b20 !important;
+      border: 1px solid rgba(215, 229, 217, 0.95);
       border-radius: 8px;
     }
 
     .audio-settings label {
-      font-weight: 600;
+      font-weight: 700;
       color: #245b3b;
     }
 
@@ -36,8 +163,9 @@
     .audio-status {
       width: 100%;
       margin: 4px 0 0;
-      color: #52675a;
+      color: #344b3c;
       font-size: 13px;
+      font-weight: 600;
     }
 
     .audio-error {
@@ -47,7 +175,8 @@
     .audio-panel {
       margin-top: 14px;
       padding: 12px;
-      background: #f0f5f1;
+      background: rgba(240, 245, 241, 0.98) !important;
+      color: #172b20 !important;
       border-left: 4px solid #245b3b;
       border-radius: 8px;
     }
@@ -57,8 +186,8 @@
       align-items: center;
       gap: 8px;
       margin-bottom: 9px;
-      color: #245b3b;
-      font-weight: 700;
+      color: #245b3b !important;
+      font-weight: 800;
       font-size: 14px;
     }
 
@@ -66,6 +195,56 @@
       display: block;
       width: 100%;
       max-width: 100%;
+    }
+
+    /* NÚT CUỐI TRANG */
+    .container > a.button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin: 12px 10px 8px 0;
+      padding: 11px 18px;
+      background: #facc15 !important;
+      color: #123d28 !important;
+      border: 2px solid #d6a900 !important;
+      border-radius: 9px;
+      font-weight: 800 !important;
+      text-decoration: none !important;
+      opacity: 1 !important;
+      text-shadow: none !important;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.16);
+    }
+
+    .container > a.button:hover,
+    .container > a.button:focus-visible {
+      background: #eab308 !important;
+      color: #102d1e !important;
+      border-color: #b88e00 !important;
+      outline: 3px solid rgba(250, 204, 21, 0.35);
+      outline-offset: 2px;
+    }
+
+    footer {
+      color: #ffffff !important;
+      font-weight: 600;
+    }
+
+    @media (max-width: 768px) {
+      .container > h1,
+      .container > .notice,
+      .panel,
+      .audio-settings {
+        box-sizing: border-box;
+      }
+
+      .panel {
+        padding: 16px !important;
+      }
+
+      .site-header nav a {
+        min-height: 40px;
+        padding: 8px 14px;
+      }
     }
   </style>
 </head>
@@ -81,12 +260,6 @@
   </header>
 
   <main class="container">
-    <p class="breadcrumbs">
-      <a href="../index.html">Trang chủ</a> /
-      <a href="../saban.html">Sa bàn</a> /
-      Mốc quốc giới số 45 (2)
-    </p>
-
     <h1>Mốc quốc giới số 45 (2)</h1>
 
     <p class="notice">
