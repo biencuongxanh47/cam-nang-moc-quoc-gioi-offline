@@ -8,7 +8,132 @@
 <link rel="stylesheet" href="../styles.css">
 
 <style>
-  /* Khu vực thuyết minh */
+  /* NỀN RỪNG NÚI: CHỈ LÀM MỜ LỚP NỀN */
+  body {
+    position: relative;
+    isolation: isolate;
+    background: transparent !important;
+    color: #172b20;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: -8px;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      linear-gradient(
+        rgba(8, 43, 29, 0.24),
+        rgba(8, 43, 29, 0.30)
+      ),
+      url("../assets/bg-rung-nui.png");
+    background-position: center center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    filter: blur(3px);
+    transform: scale(1.02);
+  }
+
+  /* ĐẦU TRANG */
+  .site-header {
+    background:
+      linear-gradient(
+        rgba(8, 43, 29, 0.58),
+        rgba(8, 43, 29, 0.72)
+      ),
+      url("../assets/bg-rung-nui.png") center 45% / cover no-repeat !important;
+    border-bottom: 3px solid #d9b96e;
+  }
+
+  .site-header .brand,
+  .site-header .subtitle {
+    color: #ffffff !important;
+    opacity: 1 !important;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+  }
+
+  .site-header nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  .site-header nav a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    padding: 9px 17px;
+    color: #123d28 !important;
+    background: #facc15 !important;
+    border: 2px solid #d6a900;
+    border-radius: 9px;
+    font-weight: 800 !important;
+    text-decoration: none !important;
+    text-shadow: none !important;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.16);
+    opacity: 1 !important;
+  }
+
+  .site-header nav a:hover,
+  .site-header nav a:focus-visible {
+    color: #102d1e !important;
+    background: #eab308 !important;
+    border-color: #b88e00;
+    outline: 3px solid rgba(250, 204, 21, 0.35);
+    outline-offset: 2px;
+  }
+
+  /* TIÊU ĐỀ VÀ LỜI DẪN */
+  .container > h1,
+  .container > .notice {
+    box-sizing: border-box;
+    padding: 12px 16px;
+    background: rgba(255, 255, 255, 0.94) !important;
+    color: #172b20 !important;
+    border-radius: 10px;
+    font-weight: 600;
+  }
+
+  .container > h1 {
+    margin-top: 14px;
+    margin-bottom: 12px;
+    font-weight: 800 !important;
+    color: #123d28 !important;
+  }
+
+  .container > .notice {
+    line-height: 1.7;
+  }
+
+  /* CÁC KHUNG NỘI DUNG */
+  .panel {
+    box-sizing: border-box;
+    background: rgba(255, 255, 255, 0.95) !important;
+    color: #172b20 !important;
+    opacity: 1 !important;
+    filter: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border: 1px solid rgba(215, 229, 217, 0.95);
+    border-radius: 12px;
+  }
+
+  .panel h2 {
+    color: #14532d !important;
+    font-weight: 800 !important;
+  }
+
+  .panel p {
+    color: #172b20 !important;
+    font-weight: 600 !important;
+    line-height: 1.75;
+  }
+
+  /* KHU VỰC THUYẾT MINH */
   .audio-settings {
     display: flex;
     align-items: center;
@@ -16,12 +141,14 @@
     gap: 10px;
     margin: 12px 0 20px;
     padding: 12px;
-    background: #f0f5f1;
+    background: rgba(245, 250, 246, 0.97) !important;
+    color: #172b20 !important;
+    border: 1px solid rgba(215, 229, 217, 0.95);
     border-radius: 8px;
   }
 
   .audio-settings label {
-    font-weight: 600;
+    font-weight: 700;
     color: #245b3b;
   }
 
@@ -36,8 +163,9 @@
   .audio-status {
     width: 100%;
     margin: 4px 0 0;
-    color: #52675a;
+    color: #344b3c;
     font-size: 13px;
+    font-weight: 600;
   }
 
   .audio-error {
@@ -47,7 +175,8 @@
   .audio-panel {
     margin: 12px 0 16px;
     padding: 12px;
-    background: #f0f5f1;
+    background: rgba(240, 245, 241, 0.98) !important;
+    color: #172b20 !important;
     border-left: 4px solid #245b3b;
     border-radius: 8px;
   }
@@ -57,8 +186,8 @@
     align-items: center;
     gap: 8px;
     margin-bottom: 9px;
-    color: #245b3b;
-    font-weight: 700;
+    color: #245b3b !important;
+    font-weight: 800;
     font-size: 14px;
   }
 
@@ -67,29 +196,76 @@
     width: 100%;
     max-width: 100%;
   }
+
+  /* NÚT CUỐI TRANG */
+  .container > a.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 12px 10px 8px 0;
+    padding: 11px 18px;
+    background: #facc15 !important;
+    color: #123d28 !important;
+    border: 2px solid #d6a900 !important;
+    border-radius: 9px;
+    font-weight: 800 !important;
+    text-decoration: none !important;
+    opacity: 1 !important;
+    text-shadow: none !important;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.16);
+  }
+
+  .container > a.button:hover,
+  .container > a.button:focus-visible {
+    background: #eab308 !important;
+    color: #102d1e !important;
+    border-color: #b88e00 !important;
+    outline: 3px solid rgba(250, 204, 21, 0.35);
+    outline-offset: 2px;
+  }
+
+  footer {
+    color: #ffffff !important;
+    font-weight: 600;
+  }
+
+  @media (max-width: 768px) {
+    .container > h1,
+    .container > .notice,
+    .panel,
+    .audio-settings {
+      box-sizing: border-box;
+    }
+
+    .panel {
+      padding: 16px !important;
+    }
+
+    .site-header nav a {
+      min-height: 40px;
+      padding: 8px 14px;
+    }
+  }
 </style>
 </head>
 
 <body>
 <header class="site-header">
-<div class="brand">CẨM NANG ĐIỆN TỬ KHU VỰC BIÊN GIỚI</div>
-<div class="subtitle">Học cụ số trực quan về hệ thống mốc quốc giới tỉnh Đắk Lắk</div>
-<nav>
-<a href="../index.html">Trang chủ</a>
-<a href="../saban.html">Sa bàn 3D</a>
-</nav>
+  <div class="brand">CẨM NANG ĐIỆN TỬ KHU VỰC BIÊN GIỚI</div>
+  <div class="subtitle">Học cụ số trực quan về hệ thống mốc quốc giới tỉnh Đắk Lắk</div>
+  <nav>
+    <a href="../index.html">Trang chủ</a>
+    <a href="../saban.html">Sa bàn 3D</a>
+  </nav>
 </header>
 
 <main class="container">
-<p class="breadcrumbs">
-<a href="../index.html">Trang chủ</a> /
-<a href="../saban.html">Sa bàn</a> /
-Mốc quốc giới số 47
-</p>
 
 <h1>Mốc quốc giới số 47</h1>
 
-<p class="notice">Tìm hiểu lịch sử hình thành, quá trình phân giới, cắm mốc và ý nghĩa của mốc quốc giới số 47 trong công tác quản lý, bảo vệ chủ quyền lãnh thổ, an ninh biên giới quốc gia.</p>
+<p class="notice">
+  Tìm hiểu lịch sử hình thành, quá trình phân giới, cắm mốc và ý nghĩa của mốc quốc giới số 47 trong công tác quản lý, bảo vệ chủ quyền lãnh thổ, an ninh biên giới quốc gia.
+</p>
 
 <!-- CÀI ĐẶT THUYẾT MINH -->
 <div class="audio-settings">
@@ -107,99 +283,105 @@ Mốc quốc giới số 47
   </p>
 </div>
 
+<!-- PHẦN 1 -->
 <section class="panel">
-<h2>1. Khái quát</h2>
+  <h2>1. Khái quát</h2>
 
-<div class="audio-panel">
-  <div class="audio-heading">
-    🔊 Thuyết minh phần 1 – Khái quát
+  <div class="audio-panel">
+    <div class="audio-heading">
+      🔊 Thuyết minh phần 1 – Khái quát
+    </div>
+    <audio class="section-audio" controls preload="none">
+      <source src="../assets/audio/moc-47-01.mp3" type="audio/mpeg">
+      Trình duyệt của bạn không hỗ trợ phát âm thanh.
+    </audio>
   </div>
-  <audio class="section-audio" controls preload="none">
-    <source src="../assets/audio/moc-47-01.mp3" type="audio/mpeg">
-    Trình duyệt của bạn không hỗ trợ phát âm thanh.
-  </audio>
-</div>
 
-<p>Cột mốc số 47 là cột mốc đôi, gồm một cột mốc được xây dựng trên lãnh thổ Việt Nam và một cột mốc tương ứng trên lãnh thổ Campuchia. Hai cột mốc được bố trí tại khu vực suối Đắk Đam, là một trong những vị trí mốc trên tuyến biên giới tỉnh Đắk Lắk.</p>
+  <p>Cột mốc số 47 là cột mốc đôi, gồm một cột mốc được xây dựng trên lãnh thổ Việt Nam và một cột mốc tương ứng trên lãnh thổ Campuchia. Hai cột mốc được bố trí tại khu vực suối Đắk Đam, là một trong những vị trí mốc trên tuyến biên giới tỉnh Đắk Lắk.</p>
 </section>
 
+<!-- PHẦN 2 -->
 <section class="panel">
-<h2>2. Quá trình phân giới, cắm mốc</h2>
+  <h2>2. Quá trình phân giới, cắm mốc</h2>
 
-<div class="audio-panel">
-  <div class="audio-heading">
-    🔊 Thuyết minh phần 2 – Quá trình phân giới, cắm mốc
+  <div class="audio-panel">
+    <div class="audio-heading">
+      🔊 Thuyết minh phần 2 – Quá trình phân giới, cắm mốc
+    </div>
+    <audio class="section-audio" controls preload="none">
+      <source src="../assets/audio/moc-47-02.mp3" type="audio/mpeg">
+      Trình duyệt của bạn không hỗ trợ phát âm thanh.
+    </audio>
   </div>
-  <audio class="section-audio" controls preload="none">
-    <source src="../assets/audio/moc-47-02.mp3" type="audio/mpeg">
-    Trình duyệt của bạn không hỗ trợ phát âm thanh.
-  </audio>
-</div>
 
-<p>Công tác phân giới, cắm mốc trên tuyến biên giới Việt Nam – Campuchia được triển khai trên cơ sở các hiệp định, hiệp ước và thỏa thuận giữa hai Nhà nước.</p>
-<p>Tại đoạn biên giới thuộc tỉnh Đắk Lắk, công tác phân giới, cắm mốc được triển khai trên thực địa từ năm 2007. Theo thỏa thuận giữa hai bên, tuyến biên giới tỉnh Đắk Lắk – tỉnh Mondulkiri có hệ thống gồm 07 cột mốc, từ mốc 41 đến mốc 47, tại 11 vị trí mốc.</p>
-<p>Khu vực cột mốc 47 là đoạn biên giới đi qua suối Đắk Đam. Theo đặc điểm của đoạn biên giới sông, suối, đường biên giới được xác định theo trung tuyến của dòng chảy chính. Do điều kiện địa hình, dòng suối và yêu cầu bảo đảm vị trí, hai bên thống nhất xây dựng mốc đôi, gồm một cột mốc trên lãnh thổ Việt Nam và một cột mốc trên lãnh thổ Campuchia.</p>
-<p>Cột mốc số 47 được cắm trên thực địa ngày 24/7/2007, góp phần hoàn thiện hệ thống dấu hiệu đường biên giới tại khu vực này.</p>
+  <p>Công tác phân giới, cắm mốc trên tuyến biên giới Việt Nam – Campuchia được triển khai trên cơ sở các hiệp định, hiệp ước và thỏa thuận giữa hai Nhà nước.</p>
+  <p>Tại đoạn biên giới thuộc tỉnh Đắk Lắk, công tác phân giới, cắm mốc được triển khai trên thực địa từ năm 2007. Theo thỏa thuận giữa hai bên, tuyến biên giới tỉnh Đắk Lắk – tỉnh Mondulkiri có hệ thống gồm 07 cột mốc, từ mốc 41 đến mốc 47, tại 11 vị trí mốc.</p>
+  <p>Khu vực cột mốc 47 là đoạn biên giới đi qua suối Đắk Đam. Theo đặc điểm của đoạn biên giới sông, suối, đường biên giới được xác định theo trung tuyến của dòng chảy chính. Do điều kiện địa hình, dòng suối và yêu cầu bảo đảm vị trí, hai bên thống nhất xây dựng mốc đôi, gồm một cột mốc trên lãnh thổ Việt Nam và một cột mốc trên lãnh thổ Campuchia.</p>
+  <p>Cột mốc số 47 được cắm trên thực địa ngày 24/7/2007, góp phần hoàn thiện hệ thống dấu hiệu đường biên giới tại khu vực này.</p>
 </section>
 
+<!-- PHẦN 3 -->
 <section class="panel">
-<h2>3. Lịch sử cột mốc 47</h2>
+  <h2>3. Lịch sử cột mốc 47</h2>
 
-<div class="audio-panel">
-  <div class="audio-heading">
-    🔊 Thuyết minh phần 3 – Lịch sử cột mốc 47
+  <div class="audio-panel">
+    <div class="audio-heading">
+      🔊 Thuyết minh phần 3 – Lịch sử cột mốc 47
+    </div>
+    <audio class="section-audio" controls preload="none">
+      <source src="../assets/audio/moc-47-03.mp3" type="audio/mpeg">
+      Trình duyệt của bạn không hỗ trợ phát âm thanh.
+    </audio>
   </div>
-  <audio class="section-audio" controls preload="none">
-    <source src="../assets/audio/moc-47-03.mp3" type="audio/mpeg">
-    Trình duyệt của bạn không hỗ trợ phát âm thanh.
-  </audio>
-</div>
 
-<p>Cột mốc số 47 được hình thành trong quá trình phân giới, cắm mốc trên tuyến biên giới Việt Nam – Campuchia thuộc tỉnh Đắk Lắk.</p>
-<p>Do đường biên giới tại khu vực này đi theo suối Đắk Đam, việc bố trí mốc đôi được lựa chọn phù hợp với đặc điểm địa hình và phương thức xác định đường biên giới trên đoạn sông, suối.</p>
-<p>Cột mốc phía Việt Nam được giao cho Đồn Biên phòng Yok Đôn quản lý, bảo vệ. Từ khi xây dựng, cán bộ, chiến sĩ đơn vị phối hợp với lực lượng bảo vệ biên giới Campuchia, cấp ủy, chính quyền địa phương và nhân dân tham gia quản lý, bảo vệ, giữ gìn an toàn, nguyên vẹn dấu hiệu đường biên giới.</p>
+  <p>Cột mốc số 47 được hình thành trong quá trình phân giới, cắm mốc trên tuyến biên giới Việt Nam – Campuchia thuộc tỉnh Đắk Lắk.</p>
+  <p>Do đường biên giới tại khu vực này đi theo suối Đắk Đam, việc bố trí mốc đôi được lựa chọn phù hợp với đặc điểm địa hình và phương thức xác định đường biên giới trên đoạn sông, suối.</p>
+  <p>Cột mốc phía Việt Nam được giao cho Đồn Biên phòng Yok Đôn quản lý, bảo vệ. Từ khi xây dựng, cán bộ, chiến sĩ đơn vị phối hợp với lực lượng bảo vệ biên giới Campuchia, cấp ủy, chính quyền địa phương và nhân dân tham gia quản lý, bảo vệ, giữ gìn an toàn, nguyên vẹn dấu hiệu đường biên giới.</p>
 </section>
 
+<!-- PHẦN 4 -->
 <section class="panel">
-<h2>4. Đặc điểm cột mốc</h2>
+  <h2>4. Đặc điểm cột mốc</h2>
 
-<div class="audio-panel">
-  <div class="audio-heading">
-    🔊 Thuyết minh phần 4 – Đặc điểm cột mốc
+  <div class="audio-panel">
+    <div class="audio-heading">
+      🔊 Thuyết minh phần 4 – Đặc điểm cột mốc
+    </div>
+    <audio class="section-audio" controls preload="none">
+      <source src="../assets/audio/moc-47-04.mp3" type="audio/mpeg">
+      Trình duyệt của bạn không hỗ trợ phát âm thanh.
+    </audio>
   </div>
-  <audio class="section-audio" controls preload="none">
-    <source src="../assets/audio/moc-47-04.mp3" type="audio/mpeg">
-    Trình duyệt của bạn không hỗ trợ phát âm thanh.
-  </audio>
-</div>
 
-<p>Cột mốc số 47 là mốc trung (mốc B), gồm thân mốc và đế mốc.</p>
-<p>Thân mốc được chế tác bằng đá hoa cương nguyên khối, cao 1,65 m; phần nổi trên mặt đế cao 1,2 m, phần chìm dưới mặt đế cao 0,45 m, có khối lượng khoảng 418,5 kg.</p>
-<p>Phần đỉnh mốc có dạng hình chóp. Tâm mốc được xác định tại điểm cuối của chóp nhọn trên đỉnh mốc, là điểm xác định trung tuyến của đoạn biên giới đi theo sông, suối.</p>
-<p>Phía trên thân mốc ghi tên quốc gia, phía dưới là số hiệu cột mốc. Cột mốc phía Việt Nam ghi “Việt Nam”, cột mốc phía Campuchia ghi “Campuchia”. Số 47 là số thứ tự của cột mốc trên tuyến biên giới đất liền Việt Nam – Campuchia. Chữ và số được khắc chìm, sơn màu đỏ.</p>
-<p>Đế mốc được làm bằng bê tông cốt thép, có chiều cao 1 m, trong đó phần nổi trên mặt sân mốc cao 0,3 m và phần chìm dưới mặt sân cao 0,7 m.</p>
+  <p>Cột mốc số 47 là mốc trung (mốc B), gồm thân mốc và đế mốc.</p>
+  <p>Thân mốc được chế tác bằng đá hoa cương nguyên khối, cao 1,65 m; phần nổi trên mặt đế cao 1,2 m, phần chìm dưới mặt đế cao 0,45 m, có khối lượng khoảng 418,5 kg.</p>
+  <p>Phần đỉnh mốc có dạng hình chóp. Tâm mốc được xác định tại điểm cuối của chóp nhọn trên đỉnh mốc, là điểm xác định trung tuyến của đoạn biên giới đi theo sông, suối.</p>
+  <p>Phía trên thân mốc ghi tên quốc gia, phía dưới là số hiệu cột mốc. Cột mốc phía Việt Nam ghi “Việt Nam”, cột mốc phía Campuchia ghi “Campuchia”. Số 47 là số thứ tự của cột mốc trên tuyến biên giới đất liền Việt Nam – Campuchia. Chữ và số được khắc chìm, sơn màu đỏ.</p>
+  <p>Đế mốc được làm bằng bê tông cốt thép, có chiều cao 1 m, trong đó phần nổi trên mặt sân mốc cao 0,3 m và phần chìm dưới mặt sân cao 0,7 m.</p>
 </section>
 
+<!-- PHẦN 5 -->
 <section class="panel">
-<h2>5. Ý nghĩa của cột mốc 47</h2>
+  <h2>5. Ý nghĩa của cột mốc 47</h2>
 
-<div class="audio-panel">
-  <div class="audio-heading">
-    🔊 Thuyết minh phần 5 – Ý nghĩa của cột mốc 47
+  <div class="audio-panel">
+    <div class="audio-heading">
+      🔊 Thuyết minh phần 5 – Ý nghĩa của cột mốc 47
+    </div>
+    <audio class="section-audio" controls preload="none">
+      <source src="../assets/audio/moc-47-05.mp3" type="audio/mpeg">
+      Trình duyệt của bạn không hỗ trợ phát âm thanh.
+    </audio>
   </div>
-  <audio class="section-audio" controls preload="none">
-    <source src="../assets/audio/moc-47-05.mp3" type="audio/mpeg">
-    Trình duyệt của bạn không hỗ trợ phát âm thanh.
-  </audio>
-</div>
 
-<p>Cột mốc số 47 là dấu hiệu pháp lý, thực địa quan trọng của đường biên giới quốc gia tại khu vực suối Đắk Đam, góp phần xác định và khẳng định chủ quyền lãnh thổ của Việt Nam.</p>
-<p>Việc bố trí cột mốc đôi tại khu vực sông, suối thể hiện sự phù hợp giữa hệ thống dấu hiệu mốc giới với đặc điểm tự nhiên và phương thức xác định đường biên giới đã được hai bên thống nhất.</p>
-<p>Cột mốc số 47 đồng thời là biểu tượng trực quan về chủ quyền lãnh thổ, có giá trị trong tuyên truyền, giáo dục về biên giới quốc gia và trách nhiệm quản lý, bảo vệ đường biên, mốc giới; góp phần xây dựng tuyến biên giới Việt Nam – Campuchia hòa bình, hữu nghị, ổn định, hợp tác và phát triển.</p>
+  <p>Cột mốc số 47 là dấu hiệu pháp lý, thực địa quan trọng của đường biên giới quốc gia tại khu vực suối Đắk Đam, góp phần xác định và khẳng định chủ quyền lãnh thổ của Việt Nam.</p>
+  <p>Việc bố trí cột mốc đôi tại khu vực sông, suối thể hiện sự phù hợp giữa hệ thống dấu hiệu mốc giới với đặc điểm tự nhiên và phương thức xác định đường biên giới đã được hai bên thống nhất.</p>
+  <p>Cột mốc số 47 đồng thời là biểu tượng trực quan về chủ quyền lãnh thổ, có giá trị trong tuyên truyền, giáo dục về biên giới quốc gia và trách nhiệm quản lý, bảo vệ đường biên, mốc giới; góp phần xây dựng tuyến biên giới Việt Nam – Campuchia hòa bình, hữu nghị, ổn định, hợp tác và phát triển.</p>
 </section>
 
 <a class="button" href="../saban.html">← Quay lại sa bàn</a>
 <a class="button" href="../index.html">Trang chủ</a>
+
 </main>
 
 <footer>Học cụ số trực quan về hệ thống mốc quốc giới tỉnh Đắk Lắk</footer>
