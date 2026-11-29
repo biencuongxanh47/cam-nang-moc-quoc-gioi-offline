@@ -1,5 +1,5 @@
 
-const CACHE_NAME = 'cam-nang-offline-v12';
+const CACHE_NAME = 'cam-nang-offline-v13';
 
 const FILES_TO_CACHE = [
   './',
@@ -11,6 +11,7 @@ const FILES_TO_CACHE = [
 
   './assets/sa-ban-3d.png',
   './assets/ban-do-34-tinh-dak-lak-noi-bat.png',
+  './assets/bg-rung-nui.jpg',
   './assets/icon-192.png',
   './assets/icon-512.png',
   './assets/apple-touch-icon.png',
