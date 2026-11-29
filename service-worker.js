@@ -1,5 +1,5 @@
 
-const CACHE_NAME = 'cam-nang-offline-v13';
+const CACHE_NAME = 'cam-nang-offline-v14';
 
 const FILES_TO_CACHE = [
   './',
@@ -11,7 +11,7 @@ const FILES_TO_CACHE = [
 
   './assets/sa-ban-3d.png',
   './assets/ban-do-34-tinh-dak-lak-noi-bat.png',
-  './assets/bg-rung-nui.jpg',
+  './assets/bg-rung-nui.png',
   './assets/icon-192.png',
   './assets/icon-512.png',
   './assets/apple-touch-icon.png',
@@ -26,42 +26,42 @@ const FILES_TO_CACHE = [
   './pages/moc-46.html',
   './pages/moc-47.html',
 
-  // ÂM THANH THUYẾT MINH MỐC 41
+  // Audio mốc 41
   './assets/audio/moc-41-01.mp3',
   './assets/audio/moc-41-02.mp3',
   './assets/audio/moc-41-03.mp3',
   './assets/audio/moc-41-04.mp3',
   './assets/audio/moc-41-05.mp3',
 
-  // ÂM THANH THUYẾT MINH MỐC 42
+  // Audio mốc 42
   './assets/audio/moc-42-01.mp3.mp3',
   './assets/audio/moc-42-02.mp3.mp3',
   './assets/audio/moc-42-03.mp3.mp3',
   './assets/audio/moc-42-04.mp3.mp3',
   './assets/audio/moc-42-05.mp3.mp3',
 
-  // ÂM THANH THUYẾT MINH MỐC 44
+  // Audio mốc 44
   './assets/audio/moc-44-01.mp3',
   './assets/audio/moc-44-02.mp3',
   './assets/audio/moc-44-03.mp3',
   './assets/audio/moc-44-04.mp3',
   './assets/audio/moc-44-05.mp3',
 
-  // ÂM THANH THUYẾT MINH MỐC 45
+  // Audio mốc 45
   './assets/audio/moc-45-01.mp3',
   './assets/audio/moc-45-02.mp3',
   './assets/audio/moc-45-03.mp3',
   './assets/audio/moc-45-04.mp3',
   './assets/audio/moc-45-05.mp3',
 
-  // ÂM THANH THUYẾT MINH MỐC 46
+  // Audio mốc 46
   './assets/audio/moc-46-01.mp3',
   './assets/audio/moc-46-02.mp3',
   './assets/audio/moc-46-03.mp3',
   './assets/audio/moc-46-04.mp3',
   './assets/audio/moc-46-05.mp3',
 
-  // ÂM THANH THUYẾT MINH MỐC 47
+  // Audio mốc 47
   './assets/audio/moc-47-01.mp3',
   './assets/audio/moc-47-02.mp3',
   './assets/audio/moc-47-03.mp3',
