@@ -116,9 +116,52 @@
       color: #52665a !important;
     }
 
+    /* CHÂN TRANG THỐNG NHẤT TOÀN WEBSITE */
     .site-footer {
-      background: rgba(9, 65, 43, 0.9);
-      color: #fff;
+      box-sizing: border-box;
+      width: 100%;
+      margin-top: 30px;
+      padding: 22px 16px;
+      text-align: center;
+      background: rgba(9, 65, 43, 0.96);
+      color: #ffffff !important;
+      border-top: 3px solid #d6ad35;
+      font-weight: 600;
+      line-height: 1.6;
+    }
+
+    .site-footer .footer-title {
+      color: #f5d77b;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+
+    .site-footer .footer-copyright {
+      margin-top: 6px;
+      color: #ffffff;
+      font-size: 14px;
+    }
+
+    .site-footer .footer-year {
+      margin-top: 4px;
+      color: #d9e5dc;
+      font-size: 12px;
+      font-weight: 400;
+    }
+
+    @media (max-width: 600px) {
+      .site-footer {
+        padding: 18px 12px;
+      }
+
+      .site-footer .footer-title {
+        font-size: 12px;
+      }
+
+      .site-footer .footer-copyright {
+        font-size: 13px;
+      }
     }
 
     .quick-guide {
@@ -851,9 +894,6 @@
         Chạm trực tiếp vào vùng tỉnh Đắk Lắk trên bản đồ để mở sa bàn 3D.
       </div>
 
-      <a class="vietnam-map-open" href="saban.html">
-        Mở sa bàn 3D tỉnh Đắk Lắk
-      </a>
     </section>
 
     <section class="section">
@@ -944,18 +984,6 @@
           </span>
         </button>
 
-        <button
-          class="quick-guide-button"
-          type="button"
-          aria-expanded="false"
-          aria-controls="huong-dan-panel"
-          data-guide-target="huong-dan-panel">
-          <span class="quick-guide-icon" aria-hidden="true">🧭</span>
-          <span class="quick-guide-text">
-            <strong>Hướng dẫn sử dụng</strong>
-            <small>Cách khám phá các chức năng</small>
-          </span>
-        </button>
       </div>
     </section>
 
@@ -981,47 +1009,7 @@
       </button>
     </section>
 
-    <section
-      class="guide-panel"
-      id="huong-dan-panel"
-      aria-labelledby="huong-dan-title"
-      hidden>
-      <h2 id="huong-dan-title">Hướng dẫn sử dụng mô hình</h2>
 
-      <p>
-        <strong>1. Khám phá sa bàn:</strong>
-        Bấm vào vùng vị trí cột mốc trên bản đồ để mở trang thông tin chi tiết.
-        Trên điện thoại, chạm vào vùng mốc tương ứng.
-      </p>
-
-      <p>
-        <strong>2. Tìm hiểu từng mốc:</strong>
-        Có thể chọn các thẻ mốc bên dưới sa bàn để truy cập nhanh thông tin
-        mốc 41, 42, 44, 45, 46 hoặc 47.
-      </p>
-
-      <p>
-        <strong>3. Tra cứu văn bản pháp luật:</strong>
-        Chọn “Đọc văn bản” để mở PDF hoặc “Tải PDF” để lưu tài liệu.
-      </p>
-
-      <p>
-        <strong>4. Sử dụng trên điện thoại:</strong>
-        Mở mô hình bằng trình duyệt. Nếu thiết bị hỗ trợ, có thể thêm trang
-        vào màn hình chính để truy cập thuận tiện hơn.
-      </p>
-
-      <p>
-        <strong>5. Sử dụng khi không có Internet:</strong>
-        Mở mô hình và các tài liệu cần thiết khi có mạng trước khi sử dụng
-        ngoại tuyến. Một số nội dung trực tuyến hoặc liên kết bên ngoài
-        có thể không hoạt động khi mất mạng.
-      </p>
-
-      <button class="guide-close" type="button" data-guide-close>
-        Thu gọn
-      </button>
-    </section>
 
     <section class="section">
       <h2>Văn bản pháp luật</h2>
@@ -1146,7 +1134,15 @@
   </main>
 
   <footer class="site-footer">
-    Bản quyền thuộc Bộ đội Biên phòng tỉnh Đắk Lắk
+    <div class="footer-title">
+      HỌC CỤ SỐ TRỰC QUAN VỀ HỆ THỐNG MỐC QUỐC GIỚI TỈNH ĐẮK LẮK
+    </div>
+    <div class="footer-copyright">
+      Bản quyền thuộc Bộ đội Biên phòng tỉnh Đắk Lắk
+    </div>
+    <div class="footer-year">
+      © 2026 – All rights reserved.
+    </div>
   </footer>
 
   <script>
