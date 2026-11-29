@@ -7,14 +7,99 @@
   <link rel="stylesheet" href="../styles.css">
 
   <style>
-    /* NỀN RỪNG NÚI ĐỒNG BỘ VỚI TRANG CHỦ */
+    /* NỀN RỪNG NÚI: LÀM MỜ NHẸ Ở LỚP DƯỚI, KHÔNG LÀM MỜ NỘI DUNG */
     body {
-      background:
+      position: relative;
+      isolation: isolate;
+      background: transparent !important;
+      color: #172b20;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: -8px;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
         linear-gradient(
-          rgba(8, 43, 29, 0.48),
-          rgba(8, 43, 29, 0.58)
+          rgba(8, 43, 29, 0.24),
+          rgba(8, 43, 29, 0.30)
         ),
-        url("../assets/bg-rung-nui.png") center center / cover fixed no-repeat;
+        url("../assets/bg-rung-nui.png");
+      background-position: center center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      filter: blur(3px);
+      transform: scale(1.02);
+    }
+
+    /* Thanh đầu trang giữ nền xanh đậm, chữ trắng rõ */
+    .site-header {
+      background: rgba(9, 65, 43, 0.96) !important;
+    }
+
+    .site-header .brand,
+    .site-header .subtitle,
+    .site-header nav a {
+      color: #ffffff !important;
+      opacity: 1 !important;
+    }
+
+    /* Breadcrumb, tiêu đề và lời dẫn có nền sáng để không chìm vào ảnh */
+    .container > .breadcrumbs,
+    .container > h1,
+    .container > .notice {
+      padding: 12px 16px;
+      background: rgba(255, 255, 255, 0.94) !important;
+      color: #172b20 !important;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+
+    .container > h1 {
+      margin-top: 14px;
+      margin-bottom: 12px;
+      font-weight: 800 !important;
+      color: #123d28 !important;
+    }
+
+    .container > .breadcrumbs {
+      color: #245b3b !important;
+      font-weight: 600;
+    }
+
+    .container > .breadcrumbs a {
+      color: #14532d !important;
+      font-weight: 700;
+    }
+
+    .container > .notice {
+      line-height: 1.7;
+      font-weight: 600;
+    }
+
+    /* Các khung nội dung: nền gần như đặc, chữ đậm và sắc nét */
+    .panel {
+      background: rgba(255, 255, 255, 0.95) !important;
+      color: #172b20 !important;
+      opacity: 1 !important;
+      filter: none !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      border: 1px solid rgba(215, 229, 217, 0.95);
+      border-radius: 12px;
+    }
+
+    .panel h2 {
+      color: #14532d !important;
+      font-weight: 800 !important;
+    }
+
+    .panel p {
+      color: #172b20 !important;
+      font-weight: 600 !important;
+      line-height: 1.75;
     }
 
     /* Khu vực thuyết minh */
@@ -25,12 +110,13 @@
       gap: 10px;
       margin: 12px 0 20px;
       padding: 12px;
-      background: #f0f5f1;
+      background: rgba(245, 250, 246, 0.97) !important;
+      color: #172b20 !important;
       border-radius: 8px;
     }
 
     .audio-settings label {
-      font-weight: 600;
+      font-weight: 700;
       color: #245b3b;
     }
 
@@ -45,8 +131,9 @@
     .audio-status {
       width: 100%;
       margin: 4px 0 0;
-      color: #52675a;
+      color: #344b3c;
       font-size: 13px;
+      font-weight: 600;
     }
 
     .audio-error {
@@ -56,7 +143,8 @@
     .audio-panel {
       margin-top: 14px;
       padding: 12px;
-      background: #f0f5f1;
+      background: rgba(240, 245, 241, 0.98) !important;
+      color: #172b20 !important;
       border-left: 4px solid #245b3b;
       border-radius: 8px;
     }
@@ -66,8 +154,8 @@
       align-items: center;
       gap: 8px;
       margin-bottom: 9px;
-      color: #245b3b;
-      font-weight: 700;
+      color: #245b3b !important;
+      font-weight: 800;
       font-size: 14px;
     }
 
@@ -77,29 +165,23 @@
       max-width: 100%;
     }
 
-    /* Điện thoại: ảnh nền cố định theo màn hình như trang chủ */
+    /* Chân trang giữ độ tương phản cao */
+    footer {
+      color: #ffffff !important;
+      font-weight: 600;
+    }
+
     @media (max-width: 768px) {
-      body {
-        position: relative;
-        isolation: isolate;
-        background: transparent !important;
+      .container > .breadcrumbs,
+      .container > h1,
+      .container > .notice,
+      .panel,
+      .audio-settings {
+        box-sizing: border-box;
       }
 
-      body::before {
-        content: "";
-        position: fixed;
-        inset: 0;
-        z-index: -1;
-        pointer-events: none;
-        background-image:
-          linear-gradient(
-            rgba(8, 43, 29, 0.12),
-            rgba(8, 43, 29, 0.20)
-          ),
-          url("../assets/bg-rung-nui.png");
-        background-position: center center;
-        background-size: cover;
-        background-repeat: no-repeat;
+      .panel {
+        padding: 16px !important;
       }
     }
   </style>
