@@ -34,36 +34,24 @@
       transform: scale(1.02);
     }
 
-    /* Thanh đầu trang giữ nền xanh đậm, chữ trắng rõ */
+    /* ĐẦU TRANG: ẢNH RỪNG NÚI CÓ LỚP PHỦ XANH MỜ, ĐỒNG BỘ SA BÀN */
     .site-header {
-      background: rgba(9, 65, 43, 0.96) !important;
+      background:
+        linear-gradient(
+          rgba(8, 43, 29, 0.58),
+          rgba(8, 43, 29, 0.72)
+        ),
+        url("../assets/bg-rung-nui.png") center 45% / cover no-repeat !important;
+      border-bottom: 3px solid #d9b96e;
     }
 
     .site-header .brand,
-    .site-header .subtitle,
-    .site-header nav a {
+    .site-header .subtitle {
       color: #ffffff !important;
       opacity: 1 !important;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
     }
 
-    /* Tiêu đề và lời dẫn có nền sáng, rõ nét trên nền rừng núi */
-    .container > h1,
-    .container > .notice {
-      padding: 12px 16px;
-      background: rgba(255, 255, 255, 0.94) !important;
-      color: #172b20 !important;
-      border-radius: 10px;
-      font-weight: 600;
-    }
-
-    .container > h1 {
-      margin-top: 14px;
-      margin-bottom: 12px;
-      font-weight: 800 !important;
-      color: #123d28 !important;
-    }
-
-    /* Nút điều hướng đầu trang: vàng đậm, chữ xanh đậm */
     .site-header nav {
       display: flex;
       flex-wrap: wrap;
@@ -97,8 +85,23 @@
       outline: 3px solid rgba(250, 204, 21, 0.35);
       outline-offset: 2px;
     }
-
+    /* Tiêu đề và lời dẫn có nền sáng để không chìm vào ảnh */
+    .container > h1,
     .container > .notice {
+      padding: 12px 16px;
+      background: rgba(255, 255, 255, 0.94) !important;
+      color: #172b20 !important;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+
+    .container > h1 {
+      margin-top: 14px;
+      margin-bottom: 12px;
+      font-weight: 800 !important;
+      color: #123d28 !important;
+    }
+.container > .notice {
       line-height: 1.7;
       font-weight: 600;
     }
