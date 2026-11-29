@@ -753,32 +753,42 @@
       }
     }
 
-    /* ĐIỆN THOẠI: TĂNG ĐỘ HIỂN THỊ ẢNH NỀN RỪNG NÚI */
+    /* ĐIỆN THOẠI: LỚP ẢNH NỀN CỐ ĐỊNH RIÊNG, KHÔNG PHỤ THUỘC CHIỀU DÀI TRANG */
     @media (max-width: 768px) {
       body {
-        background-attachment: scroll;
+        position: relative;
+        isolation: isolate;
+        background: transparent !important;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
         background-image:
           linear-gradient(
-            rgba(8, 43, 29, 0.30),
-            rgba(8, 43, 29, 0.38)
+            rgba(8, 43, 29, 0.12),
+            rgba(8, 43, 29, 0.20)
           ),
           url("./assets/bg-rung-nui.png");
-        background-position: center top;
+        background-position: center center;
         background-size: cover;
         background-repeat: no-repeat;
       }
 
-      /* Làm khung nội dung trang chủ bớt đặc để lộ ảnh nền */
+      /* Tăng độ xuyên sáng để nhìn rõ ảnh rừng núi phía sau */
       .section {
-        background: rgba(255, 255, 255, 0.86) !important;
+        background: rgba(255, 255, 255, 0.74) !important;
       }
 
-      /* Giữ riêng khung hướng dẫn đủ sáng để chữ dễ đọc */
+      /* Khung hướng dẫn vẫn sáng để bảo đảm khả năng đọc */
       .guide-panel {
         background: rgba(245, 250, 246, 0.94) !important;
       }
 
-      /* Giữ ảnh bản đồ và ảnh minh họa nguyên độ rõ */
+      /* Giữ nguyên độ rõ của bản đồ và ảnh hoạt động */
       .vietnam-map-frame,
       .map-frame,
       .album-item,
