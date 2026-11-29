@@ -504,6 +504,44 @@
         object-fit: contain;
       }
     }
+
+    /* ==============================
+       ĐỒNG BỘ ĐẦU TRANG VỚI NỀN RỪNG NÚI
+       Chỉ áp dụng cho trang sa bàn
+    ============================== */
+
+    .site-header {
+      background:
+        linear-gradient(
+          rgba(8, 43, 29, 0.76),
+          rgba(8, 43, 29, 0.82)
+        ),
+        url("assets/bg-rung-nui.png") center 48% / cover no-repeat !important;
+      border-bottom: 5px solid #d9b96e;
+    }
+
+    .site-header .brand,
+    .site-header .subtitle {
+      color: #ffffff !important;
+      text-shadow: 0 2px 5px rgba(0, 0, 0, 0.55);
+    }
+
+    .site-header .nav a {
+      color: #ffffff !important;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Bỏ dòng breadcrumb trùng lặp; đưa tiêu đề sa bàn lên cao */
+    .map-page-intro {
+      margin: 8px 0 16px;
+    }
+
+    @media (max-width: 600px) {
+      .map-page-intro {
+        margin: 6px 0 14px;
+      }
+    }
+
   </style>
 </head>
 
@@ -520,10 +558,6 @@
   </header>
 
   <main class="container">
-    <p class="breadcrumb">
-      <a href="index.html">Trang chủ</a> / Sa bàn
-    </p>
-
     <section class="map-page-intro">
       <h1>Sa bàn hệ thống mốc quốc giới</h1>
       <p>
