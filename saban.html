@@ -542,6 +542,56 @@
       }
     }
 
+
+    /* ==============================
+       NỀN RỪNG NÚI TOÀN TRANG SA BÀN 3D
+       Giữ nguyên độ nét của sa bàn và các nội dung
+    ============================== */
+
+    body {
+      min-height: 100vh;
+      background-image:
+        linear-gradient(
+          rgba(8, 43, 29, 0.30),
+          rgba(8, 43, 29, 0.38)
+        ),
+        url("assets/bg-rung-nui.png");
+      background-position: center center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+    }
+
+    .map-page-intro {
+      padding: 16px 20px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(220, 232, 223, 0.95);
+      border-radius: 14px;
+      box-shadow: 0 5px 18px rgba(0, 0, 0, 0.10);
+    }
+
+    .marker-list-section > h2 {
+      display: inline-block;
+      margin: 0 0 16px;
+      padding: 9px 15px;
+      color: #14532d;
+      background: rgba(255, 255, 255, 0.92);
+      border-left: 5px solid #d9b96e;
+      border-radius: 8px;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    @media (max-width: 600px) {
+      body {
+        background-attachment: scroll;
+        background-position: center top;
+      }
+
+      .map-page-intro {
+        padding: 13px 14px;
+      }
+    }
+
   </style>
 </head>
 
