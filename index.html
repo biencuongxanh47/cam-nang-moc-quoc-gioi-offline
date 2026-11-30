@@ -193,6 +193,58 @@
       border-color: #86b99a;
     }
 
+    /* NÚT LOA RIÊNG CHO Ô GIỚI THIỆU MÔ HÌNH */
+    .quick-guide-item-intro {
+      position: relative;
+      min-width: 0;
+    }
+
+    .quick-guide-item-intro .quick-guide-button {
+      min-height: 100%;
+      padding-right: 54px;
+    }
+
+    .model-audio-toggle {
+      position: absolute;
+      top: 50%;
+      right: 12px;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      transform: translateY(-50%);
+      color: #14532d;
+      background: #e8f5eb;
+      border: 1px solid #c9dfce;
+      border-radius: 9px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .model-audio-toggle:hover {
+      background: #d9efdf;
+      border-color: #86b99a;
+    }
+
+    .model-audio-toggle:focus-visible {
+      outline: 3px solid #eab308;
+      outline-offset: 2px;
+    }
+
+    .quick-model-audio {
+      display: block;
+      width: calc(100% - 8px);
+      max-width: 100%;
+      margin: 8px 4px 0;
+    }
+
+    .quick-model-audio[hidden] {
+      display: none !important;
+    }
+
     .quick-guide-icon {
       display: flex;
       flex: 0 0 38px;
@@ -1041,18 +1093,28 @@
       </p>
 
       <div class="quick-guide" aria-label="Thông tin và hướng dẫn">
-        <button
-          class="quick-guide-button"
-          type="button"
-          aria-expanded="false"
-          aria-controls="gioi-thieu-panel"
-          data-guide-target="gioi-thieu-panel">
-          <span class="quick-guide-icon" aria-hidden="true">📘</span>
-          <span class="quick-guide-text">
-            <strong>Giới thiệu mô hình</strong>
-            <small>Tìm hiểu mục đích, ý nghĩa</small>
-          </span>
-        </button>
+        <div class="quick-guide-item quick-guide-item-intro">
+          <button
+            class="quick-guide-button"
+            type="button"
+            aria-expanded="false"
+            aria-controls="gioi-thieu-panel"
+            data-guide-target="gioi-thieu-panel">
+            <span class="quick-guide-icon" aria-hidden="true">📘</span>
+            <span class="quick-guide-text">
+              <strong>Giới thiệu mô hình</strong>
+              <small>Tìm hiểu mục đích, ý nghĩa</small>
+            </span>
+          </button>
+          <button class="model-audio-toggle" type="button"
+            aria-label="Mở trình phát thuyết minh giới thiệu mô hình"
+            aria-expanded="false" aria-controls="quick-model-audio">🔊</button>
+          <audio class="quick-model-audio" id="quick-model-audio"
+            controls preload="none" hidden>
+            <source src="assets/audio/gioi-thieu-mo-hinh.mp3" type="audio/mpeg">
+            Trình duyệt của bạn không hỗ trợ phát âm thanh.
+          </audio>
+        </div>
 
         <button
           class="quick-guide-button"
@@ -1302,6 +1364,26 @@
   </footer>
 
   <script>
+    // HIỆN / ẨN TRÌNH PHÁT THUYẾT MINH NGAY TẠI Ô GIỚI THIỆU MÔ HÌNH
+    (function () {
+      const toggle = document.querySelector(".model-audio-toggle");
+      const player = document.getElementById("quick-model-audio");
+      if (!toggle || !player) return;
+
+      toggle.addEventListener("click", function () {
+        const willShow = player.hidden;
+        player.hidden = !willShow;
+        toggle.setAttribute("aria-expanded", String(willShow));
+        toggle.setAttribute(
+          "aria-label",
+          willShow
+            ? "Ẩn trình phát thuyết minh giới thiệu mô hình"
+            : "Mở trình phát thuyết minh giới thiệu mô hình"
+        );
+        if (!willShow) player.pause();
+      });
+    })();
+
     // HIỆN / ẨN TRÌNH PHÁT THUYẾT MINH VĂN BẢN PHÁP LUẬT
     (function () {
       document.querySelectorAll(".law-audio-toggle").forEach(function (button) {
