@@ -236,6 +236,37 @@
       margin-top: 0;
     }
 
+    /* TRÌNH PHÁT ÂM THANH GIỚI THIỆU MÔ HÌNH */
+    .model-audio {
+      margin: 18px 0 16px;
+      padding: 15px;
+      background: #eaf4ec;
+      border: 1px solid #c9dfce;
+      border-left: 4px solid #14532d;
+      border-radius: 10px;
+    }
+
+    .model-audio-title {
+      display: block;
+      margin-bottom: 8px;
+      color: #14532d;
+      font-weight: 800;
+      line-height: 1.45;
+    }
+
+    .model-audio audio {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+    }
+
+    .model-audio-note {
+      margin: 8px 0 0;
+      color: #52665a;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
     .guide-close {
       display: inline-block;
       margin-top: 12px;
@@ -1013,6 +1044,18 @@
         tìm hiểu kiến thức về biên giới quốc gia; chỉ sử dụng thông tin,
         hình ảnh và tư liệu đã được phép phổ biến.
       </p>
+
+      <div class="model-audio">
+        <span class="model-audio-title">NGHE THUYẾT MINH GIỚI THIỆU MÔ HÌNH</span>
+        <audio controls preload="metadata">
+          <source src="assets/audio/gioi-thieu-mo-hinh.mp3" type="audio/mpeg">
+          Trình duyệt của bạn không hỗ trợ phát âm thanh.
+        </audio>
+        <p class="model-audio-note">
+          Nhấn nút phát để nghe nội dung giới thiệu mô hình học cụ số.
+        </p>
+      </div>
+
       <button class="guide-close" type="button" data-guide-close>
         Thu gọn
       </button>
