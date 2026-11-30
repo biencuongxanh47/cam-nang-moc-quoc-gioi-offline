@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cam-nang-offline-v15';
+const CACHE_NAME = 'cam-nang-offline-v16';
 
 const FILES_TO_CACHE = [
   './',
@@ -27,6 +27,10 @@ const FILES_TO_CACHE = [
 
   // Audio giới thiệu mô hình
   './assets/audio/gioi-thieu-mo-hinh.mp3',
+
+  // Audio thuyết minh văn bản pháp luật
+  './assets/audio/gioi-thieu-luat-bien-phong.mp3',
+  './assets/audio/gioi-thieu-luat-bien-gioi.mp3',
 
   // Audio mốc 41
   './assets/audio/moc-41-01.mp3',
