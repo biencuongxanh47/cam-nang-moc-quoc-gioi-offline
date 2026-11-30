@@ -267,6 +267,48 @@
       line-height: 1.5;
     }
 
+    /* NÚT NGHE THUYẾT MINH VĂN BẢN PHÁP LUẬT */
+    .law-audio-wrap {
+      margin-top: 7px;
+    }
+
+    .law-audio-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      color: #14532d;
+      background: #e8f5eb;
+      border: 1px solid #c9dfce;
+      border-radius: 6px;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.4;
+      cursor: pointer;
+    }
+
+    .law-audio-toggle:hover {
+      background: #d9efdf;
+      border-color: #86b99a;
+    }
+
+    .law-audio-toggle:focus-visible {
+      outline: 3px solid #eab308;
+      outline-offset: 2px;
+    }
+
+    .law-audio-player {
+      display: block;
+      width: 100%;
+      max-width: 280px;
+      margin-top: 8px;
+    }
+
+    .law-audio-player[hidden] {
+      display: none !important;
+    }
+
     .guide-close {
       display: inline-block;
       margin-top: 12px;
@@ -1130,6 +1172,17 @@
                 Tải PDF
               </a>
             </small>
+            <div class="law-audio-wrap">
+              <button class="law-audio-toggle" type="button"
+                aria-expanded="false" aria-controls="audio-luat-bien-phong">
+                ▶ Nghe thuyết minh
+              </button>
+              <audio class="law-audio-player" id="audio-luat-bien-phong"
+                controls preload="none" hidden>
+                <source src="assets/audio/gioi-thieu-luat-bien-phong.mp3" type="audio/mpeg">
+                Trình duyệt của bạn không hỗ trợ phát âm thanh.
+              </audio>
+            </div>
           </span>
         </article>
 
@@ -1152,6 +1205,17 @@
                 Tải PDF
               </a>
             </small>
+            <div class="law-audio-wrap">
+              <button class="law-audio-toggle" type="button"
+                aria-expanded="false" aria-controls="audio-luat-bien-gioi">
+                ▶ Nghe thuyết minh
+              </button>
+              <audio class="law-audio-player" id="audio-luat-bien-gioi"
+                controls preload="none" hidden>
+                <source src="assets/audio/gioi-thieu-luat-bien-gioi.mp3" type="audio/mpeg">
+                Trình duyệt của bạn không hỗ trợ phát âm thanh.
+              </audio>
+            </div>
           </span>
         </article>
       </div>
@@ -1238,6 +1302,28 @@
   </footer>
 
   <script>
+    // HIỆN / ẨN TRÌNH PHÁT THUYẾT MINH VĂN BẢN PHÁP LUẬT
+    (function () {
+      document.querySelectorAll(".law-audio-toggle").forEach(function (button) {
+        button.addEventListener("click", function () {
+          const playerId = button.getAttribute("aria-controls");
+          const player = document.getElementById(playerId);
+          if (!player) return;
+
+          const willShow = player.hidden;
+          player.hidden = !willShow;
+          button.setAttribute("aria-expanded", String(willShow));
+
+          if (willShow) {
+            button.textContent = "▼ Ẩn trình phát";
+          } else {
+            player.pause();
+            button.textContent = "▶ Nghe thuyết minh";
+          }
+        });
+      });
+    })();
+
     (function () {
       const guideButtons = document.querySelectorAll("[data-guide-target]");
       const guidePanels = document.querySelectorAll(".guide-panel");
