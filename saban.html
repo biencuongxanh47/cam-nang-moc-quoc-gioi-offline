@@ -142,11 +142,39 @@
       box-shadow: none;
     }
 
-    /* Không giữ viền sáng sau thao tác chạm trên điện thoại */
-    .map-hotspots a:focus:not(:focus-visible) {
-      border-color: transparent;
-      background: transparent;
-      box-shadow: none;
+    /* Phản hồi chạm rõ ràng trên điện thoại: sáng nhanh, có nhãn mốc */
+    .map-hotspots a.is-tapped {
+      z-index: 30;
+      border: 3px solid #fff3a6;
+      background: rgba(250, 204, 21, 0.34);
+      box-shadow: 0 0 0 5px rgba(250, 204, 21, 0.24),
+                  0 0 20px 7px rgba(250, 204, 21, 0.72);
+      animation: markerTapPulse 0.62s ease-out both;
+    }
+    .map-hotspots a.is-tapped::after {
+      content: attr(data-marker-label);
+      position: absolute;
+      left: 50%;
+      top: -12px;
+      transform: translate(-50%, -100%);
+      display: block;
+      padding: 7px 12px;
+      color: #fff;
+      background: rgba(20, 83, 45, 0.96);
+      border: 1px solid rgba(255,255,255,.9);
+      border-radius: 999px;
+      font: 700 13px/1.2 Arial, sans-serif;
+      white-space: nowrap;
+      box-shadow: 0 3px 12px rgba(0,0,0,.28);
+      pointer-events: none;
+    }
+    @keyframes markerTapPulse {
+      0% { transform: scale(.94); }
+      35% { transform: scale(1.07); }
+      100% { transform: scale(1); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .map-hotspots a.is-tapped { animation: none; }
     }
 
     /* ==============================
@@ -813,6 +841,49 @@
         font-size: 13px;
       }
     }
+
+
+    /* TƯƠNG TÁC XOAY - KÉO - THU PHÓNG SA BÀN */
+    .map-frame {
+      overflow: hidden !important;
+      touch-action: none;
+      overscroll-behavior: contain;
+      cursor: grab;
+      position: relative;
+    }
+    .map-frame.is-dragging { cursor: grabbing; }
+    .map-canvas {
+      transform-origin: center center;
+      will-change: transform;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .map-canvas > img {
+      pointer-events: none;
+      -webkit-user-drag: none;
+      user-drag: none;
+    }
+    .map-gesture-controls { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+    .map-reset-button {
+      display:inline-flex; align-items:center; justify-content:center;
+      min-height:46px; padding:10px 15px; color:#14532d;
+      background:#f0f7f1; border:1px solid #b9d2c0; border-radius:10px;
+      font-size:14px; font-weight:700; cursor:pointer;
+    }
+    .map-reset-button:hover { background:#e2f0e5; }
+    .map-lightbox-reset {
+      position:absolute; top:0; right:48px; z-index:100001;
+      color:#fff; background:#14532d; border-color:rgba(255,255,255,.7);
+    }
+    .map-lightbox-reset:hover { background:#166534; }
+    .map-gesture-hint { margin-top:9px; color:#52675a; font-size:12px; line-height:1.5; }
+    @media (max-width:600px) {
+      .map-toolbar { gap:9px; }
+      .map-gesture-controls { display:grid; grid-template-columns:1fr 1fr; }
+      .map-reset-button { width:100%; min-height:44px; font-size:13px; }
+      .map-lightbox-reset { width:auto; min-height:40px; }
+    }
+
   </style>
 </head>
 
@@ -848,32 +919,32 @@
         >
 
         <div class="map-hotspots">
-          <a href="pages/moc-41.html"
+          <a href="pages/moc-41.html" data-marker-label="Mốc số 41"
              aria-label="Mở thông tin mốc 41"
              title="Mốc 41"
              style="left:13.40%;top:12.55%;width:3.80%;height:7.50%"></a>
 
-          <a href="pages/moc-42.html"
+          <a href="pages/moc-42.html" data-marker-label="Mốc số 42"
              aria-label="Mở thông tin mốc 42"
              title="Mốc 42"
              style="left:11.30%;top:19.35%;width:3.80%;height:7.50%"></a>
 
-          <a href="pages/moc-44.html"
+          <a href="pages/moc-44.html" data-marker-label="Mốc số 44"
              aria-label="Mở thông tin mốc 44"
              title="Mốc 44"
              style="left:9.70%;top:26.65%;width:3.80%;height:7.50%"></a>
 
-          <a href="pages/moc-45.html"
+          <a href="pages/moc-45.html" data-marker-label="Mốc số 45"
              aria-label="Mở thông tin mốc 45"
              title="Mốc 45"
              style="left:7.90%;top:34.55%;width:3.80%;height:7.50%"></a>
 
-          <a href="pages/moc-46.html"
+          <a href="pages/moc-46.html" data-marker-label="Mốc số 46"
              aria-label="Mở thông tin mốc 46"
              title="Mốc 46"
              style="left:7.10%;top:42.95%;width:3.80%;height:7.50%"></a>
 
-          <a href="pages/moc-47.html"
+          <a href="pages/moc-47.html" data-marker-label="Mốc số 47"
              aria-label="Mở thông tin mốc 47"
              title="Mốc 47"
              style="left:8.10%;top:50.85%;width:3.80%;height:7.50%"></a>
@@ -886,15 +957,12 @@
           Có thể phóng to; trên điện thoại, vuốt ngang sa bàn để xem toàn bộ địa hình và các cột mốc.
         </span>
 
-        <button
-          class="map-zoom-button"
-          type="button"
-          id="openMapZoom"
-          aria-label="Phóng to sa bàn toàn màn hình"
-        >
-          <span aria-hidden="true">⛶</span>
-          Phóng to sa bàn
-        </button>
+        <div class="map-gesture-controls">
+          <button class="map-reset-button" type="button" data-map-reset>↺ Đặt lại góc nhìn</button>
+          <button class="map-zoom-button" type="button" id="openMapZoom" aria-label="Phóng to sa bàn toàn màn hình">
+            <span aria-hidden="true">⛶</span> Phóng to sa bàn
+          </button>
+        </div>
       </div>
 
       <div class="map-hint">
@@ -902,6 +970,7 @@
         Chạm vào vị trí cột mốc trên sa bàn để khám phá thông tin chi tiết,
         hoặc chọn số mốc bên dưới.
       </div>
+      <p class="map-gesture-hint">Dùng hai ngón tay để xoay và phóng to/thu nhỏ; kéo để di chuyển sa bàn. Trên máy tính, kéo bằng chuột; lăn chuột để zoom, giữ Shift và lăn để xoay.</p>
     </section>
 
     <section class="marker-list-section">
@@ -975,6 +1044,7 @@
         id="closeMapZoom"
         aria-label="Đóng sa bàn phóng to"
       >×</button>
+      <button class="map-reset-button map-lightbox-reset" type="button" data-map-reset>↺ Đặt lại</button>
 
       <div class="map-frame">
         <div class="map-canvas">
@@ -984,32 +1054,32 @@
         >
 
         <div class="map-hotspots">
-          <a href="pages/moc-41.html"
+          <a href="pages/moc-41.html" data-marker-label="Mốc số 41"
              aria-label="Mở thông tin mốc 41"
              title="Mốc 41"
              style="left:13.40%;top:12.55%;width:3.80%;height:7.50%"></a>
 
-          <a href="pages/moc-42.html"
+          <a href="pages/moc-42.html" data-marker-label="Mốc số 42"
              aria-label="Mở thông tin mốc 42"
              title="Mốc 42"
              style="left:11.30%;top:19.35%;width:3.80%;height:7.50%"></a>
 
-          <a href="pages/moc-44.html"
+          <a href="pages/moc-44.html" data-marker-label="Mốc số 44"
              aria-label="Mở thông tin mốc 44"
              title="Mốc 44"
              style="left:9.70%;top:26.65%;width:3.80%;height:7.50%"></a>
 
-          <a href="pages/moc-45.html"
+          <a href="pages/moc-45.html" data-marker-label="Mốc số 45"
              aria-label="Mở thông tin mốc 45"
              title="Mốc 45"
              style="left:7.90%;top:34.55%;width:3.80%;height:7.50%"></a>
 
-          <a href="pages/moc-46.html"
+          <a href="pages/moc-46.html" data-marker-label="Mốc số 46"
              aria-label="Mở thông tin mốc 46"
              title="Mốc 46"
              style="left:7.10%;top:42.95%;width:3.80%;height:7.50%"></a>
 
-          <a href="pages/moc-47.html"
+          <a href="pages/moc-47.html" data-marker-label="Mốc số 47"
              aria-label="Mở thông tin mốc 47"
              title="Mốc 47"
              style="left:8.10%;top:50.85%;width:3.80%;height:7.50%"></a>
@@ -1018,8 +1088,7 @@
       </div>
 
       <p class="map-lightbox-caption">
-        Chạm vào vị trí cột mốc để mở trang thông tin chi tiết.
-        Xoay ngang điện thoại để quan sát sa bàn rõ hơn.
+        Dùng hai ngón tay để xoay/phóng to; kéo để di chuyển. Chạm cột mốc để mở thông tin.
       </p>
     </div>
   </div>
@@ -1037,44 +1106,126 @@
   </footer>
 
   <script>
-    /* ĐIỀU KHIỂN PHÓNG TO VÀ THU NHỎ SA BÀN */
-
+    /* ĐIỀU KHIỂN CỬA SỔ SA BÀN */
     const mapLightbox = document.getElementById("mapLightbox");
     const openMapZoom = document.getElementById("openMapZoom");
     const closeMapZoom = document.getElementById("closeMapZoom");
-
     function showMapZoom() {
       mapLightbox.classList.add("active");
       mapLightbox.setAttribute("aria-hidden", "false");
       document.body.classList.add("map-lightbox-open");
       closeMapZoom.focus();
     }
-
     function hideMapZoom() {
       mapLightbox.classList.remove("active");
       mapLightbox.setAttribute("aria-hidden", "true");
       document.body.classList.remove("map-lightbox-open");
       openMapZoom.focus();
     }
-
     openMapZoom.addEventListener("click", showMapZoom);
-
     closeMapZoom.addEventListener("click", hideMapZoom);
-
-    mapLightbox.addEventListener("click", function(event) {
-      if (event.target === mapLightbox) {
-        hideMapZoom();
-      }
+    mapLightbox.addEventListener("click", event => { if (event.target === mapLightbox) hideMapZoom(); });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && mapLightbox.classList.contains("active")) hideMapZoom();
     });
 
-    document.addEventListener("keydown", function(event) {
-      if (
-        event.key === "Escape" &&
-        mapLightbox.classList.contains("active")
-      ) {
-        hideMapZoom();
+    /* Ảnh, lớp tương tác và sáu điểm nhấp luôn xoay/di chuyển cùng nhau. */
+    function enableMapGestures(frame) {
+      const canvas = frame.querySelector(".map-canvas");
+      if (!canvas) return;
+      const state = { x:0, y:0, scale:1, rotation:0 };
+      const pointers = new Map();
+      let previous = null;
+      let moved = false;
+      let suppressClickUntil = 0;
+      let startedOnMarker = false;
+      let singleStart = null;
+
+      function apply() {
+        canvas.style.transform = `translate3d(${state.x}px, ${state.y}px, 0) rotate(${state.rotation}deg) scale(${state.scale})`;
       }
+      function reset() { state.x=0; state.y=0; state.scale=1; state.rotation=0; apply(); }
+      function mid(a,b) { return {x:(a.x+b.x)/2,y:(a.y+b.y)/2}; }
+      function dist(a,b) { return Math.hypot(b.x-a.x,b.y-a.y); }
+      function ang(a,b) { return Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI; }
+      function norm(a) { while(a>180)a-=360; while(a< -180)a+=360; return a; }
+      function setupGesture() {
+        const pts=[...pointers.values()];
+        if(pts.length>=2) {
+          previous={center:mid(pts[0],pts[1]),distance:Math.max(1,dist(pts[0],pts[1])),angle:ang(pts[0],pts[1])};
+        } else if(pts.length===1) {
+          singleStart={x:pts[0].x,y:pts[0].y}; previous=null;
+        }
+      }
+      frame.addEventListener("pointerdown", event => {
+        if(event.pointerType==="mouse" && event.button!==0)return;
+        pointers.set(event.pointerId,{x:event.clientX,y:event.clientY});
+        try { frame.setPointerCapture(event.pointerId); } catch(_) {}
+        if(pointers.size===1) { moved=false; startedOnMarker=!!event.target.closest(".map-hotspots a"); }
+        setupGesture();
+      });
+      frame.addEventListener("pointermove", event => {
+        if(!pointers.has(event.pointerId))return;
+        const old=pointers.get(event.pointerId);
+        const cur={x:event.clientX,y:event.clientY};
+        pointers.set(event.pointerId,cur);
+        if(pointers.size>=2) {
+          const pts=[...pointers.values()].slice(0,2);
+          const center=mid(pts[0],pts[1]);
+          const d=Math.max(1,dist(pts[0],pts[1]));
+          const a=ang(pts[0],pts[1]);
+          if(previous) {
+            const dx=center.x-previous.center.x, dy=center.y-previous.center.y;
+            state.x+=dx; state.y+=dy;
+            state.scale=Math.min(3,Math.max(.75,state.scale*d/previous.distance));
+            state.rotation=Math.min(90,Math.max(-90,state.rotation+norm(a-previous.angle)));
+            if(Math.abs(dx)+Math.abs(dy)>1 || Math.abs(d-previous.distance)>1 || Math.abs(a-previous.angle)>1)moved=true;
+          }
+          previous={center,distance:d,angle:a}; apply(); frame.classList.add("is-dragging"); event.preventDefault();
+        } else if(pointers.size===1 && !startedOnMarker) {
+          if(Math.abs(cur.x-singleStart.x)+Math.abs(cur.y-singleStart.y)>5)moved=true;
+          if(moved) { state.x+=cur.x-old.x; state.y+=cur.y-old.y; apply(); frame.classList.add("is-dragging"); event.preventDefault(); }
+        }
+      },{passive:false});
+      function finish(event) {
+        if(!pointers.has(event.pointerId))return;
+        pointers.delete(event.pointerId);
+        if(moved)suppressClickUntil=Date.now()+450;
+        if(pointers.size===1) { const pt=[...pointers.values()][0]; singleStart={x:pt.x,y:pt.y}; previous=null; startedOnMarker=false; }
+        else if(pointers.size===0) { previous=null; frame.classList.remove("is-dragging"); }
+      }
+      frame.addEventListener("pointerup",finish);
+      frame.addEventListener("pointercancel",finish);
+      frame.addEventListener("lostpointercapture",finish);
+      frame.addEventListener("click",event=>{
+        if(Date.now()<suppressClickUntil){event.preventDefault();event.stopPropagation();}
+      },true);
+      frame.addEventListener("wheel",event=>{
+        event.preventDefault();
+        if(event.shiftKey) state.rotation=Math.min(90,Math.max(-90,state.rotation+(event.deltaY>0?3:-3)));
+        else state.scale=Math.min(3,Math.max(.75,state.scale*(event.deltaY<0?1.08:.92)));
+        apply();
+      },{passive:false});
+      frame._resetMapView=reset;
+    }
+    // Phản hồi trực quan tức thì khi người xem chạm đúng vùng cột mốc.
+    document.querySelectorAll(".map-hotspots a").forEach(marker => {
+      marker.addEventListener("pointerdown", event => {
+        if (event.pointerType === "mouse") return;
+        marker.classList.remove("is-tapped");
+        // Kích hoạt lại animation kể cả khi người dùng chạm liên tiếp.
+        void marker.offsetWidth;
+        marker.classList.add("is-tapped");
+        window.setTimeout(() => marker.classList.remove("is-tapped"), 720);
+      });
+      marker.addEventListener("pointerleave", () => marker.classList.remove("is-tapped"));
     });
+
+    document.querySelectorAll(".map-frame").forEach(enableMapGestures);
+    document.querySelectorAll("[data-map-reset]").forEach(button=>button.addEventListener("click",()=>{
+      const frame=button.closest(".map-lightbox-content")?.querySelector(".map-frame") || document.querySelector(".map-main-card .map-frame");
+      if(frame?._resetMapView)frame._resetMapView();
+    }));
 
     /* ĐĂNG KÝ SERVICE WORKER ĐỂ HỖ TRỢ SỬ DỤNG OFFLINE */
 
