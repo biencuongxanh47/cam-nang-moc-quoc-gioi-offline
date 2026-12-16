@@ -92,6 +92,12 @@
       box-shadow: 0 5px 18px rgba(0, 0, 0, 0.08);
     }
 
+    .map-canvas {
+      position: relative;
+      width: 100%;
+      line-height: 0;
+    }
+
     .map-frame img {
       display: block;
       width: 100%;
@@ -400,8 +406,31 @@
         line-height: 1.6;
       }
 
+      /* Sa bàn lớn hơn trên điện thoại: giữ nguyên tỷ lệ ảnh, vuốt ngang để xem toàn bộ */
       .map-frame {
+        height: 62vh;
+        max-height: 620px;
+        overflow-x: auto;
+        overflow-y: hidden;
         border-radius: 11px;
+        -webkit-overflow-scrolling: touch;
+        touch-action: pan-x pan-y;
+      }
+
+      .map-canvas {
+        width: max-content;
+        height: 100%;
+      }
+
+      .map-frame .map-canvas > img {
+        width: auto;
+        height: 100%;
+        max-width: none;
+      }
+
+      .map-canvas .map-hotspots {
+        width: 100%;
+        height: 100%;
       }
 
       .map-toolbar {
@@ -469,13 +498,24 @@
       }
 
       .map-lightbox .map-frame {
-        max-height: 82vh;
+        height: 86vh;
+        max-height: 86vh;
+        overflow-x: auto;
+        overflow-y: hidden;
         border-radius: 7px;
+        -webkit-overflow-scrolling: touch;
       }
 
-      .map-lightbox .map-frame img {
-        max-height: 82vh;
-        width: 100%;
+      .map-lightbox .map-canvas {
+        width: max-content;
+        height: 100%;
+      }
+
+      .map-lightbox .map-canvas > img {
+        width: auto;
+        height: 100%;
+        max-width: none;
+        max-height: none;
         object-fit: contain;
       }
 
@@ -499,12 +539,18 @@
       }
 
       .map-lightbox .map-frame {
+        height: 88vh;
         max-height: 88vh;
       }
 
-      .map-lightbox .map-frame img {
-        max-height: 88vh;
-        width: 100%;
+      .map-lightbox .map-canvas {
+        height: 100%;
+      }
+
+      .map-lightbox .map-canvas > img {
+        height: 100%;
+        width: auto;
+        max-height: none;
         object-fit: contain;
       }
     }
@@ -794,6 +840,7 @@
       </p>
 
       <div class="map-frame">
+        <div class="map-canvas">
         <img
           src="assets/sa-ban-3d.png"
           alt="Sa bàn hệ thống mốc quốc giới"
@@ -831,11 +878,12 @@
              title="Mốc 47"
              style="left:8.10%;top:50.85%;width:3.80%;height:7.50%"></a>
         </div>
+        </div>
       </div>
 
       <div class="map-toolbar">
         <span class="map-toolbar-note">
-          Có thể phóng to để quan sát rõ địa hình và vị trí các cột mốc.
+          Có thể phóng to; trên điện thoại, vuốt ngang sa bàn để xem toàn bộ địa hình và các cột mốc.
         </span>
 
         <button
@@ -929,6 +977,7 @@
       >×</button>
 
       <div class="map-frame">
+        <div class="map-canvas">
         <img
           src="assets/sa-ban-3d.png"
           alt="Sa bàn hệ thống mốc quốc giới phóng to"
@@ -964,6 +1013,7 @@
              aria-label="Mở thông tin mốc 47"
              title="Mốc 47"
              style="left:8.10%;top:50.85%;width:3.80%;height:7.50%"></a>
+        </div>
         </div>
       </div>
 
