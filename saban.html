@@ -136,8 +136,12 @@
       box-shadow: 0 0 24px 12px rgba(34, 197, 94, 0.95);
     }
 
-    .map-hotspots a:focus {
-      border-color: #facc15;
+    /* Không giữ viền sáng sau khi quay lại bằng nút Back trên điện thoại. */
+    .map-hotspots a:focus:not(:focus-visible) {
+      border-color: transparent;
+      background: transparent;
+      box-shadow: none;
+      outline: none;
     }
 
     /* Phản hồi rõ ràng khi chạm vào cột mốc trên điện thoại */
@@ -1027,21 +1031,40 @@
     const openMapZoom = document.getElementById("openMapZoom");
     const closeMapZoom = document.getElementById("closeMapZoom");
 
-    // Chỉ tạo hiệu ứng sáng ngắn khi chạm; không hiện ghi chú hoặc nhãn.
-    document.querySelectorAll(".map-hotspots a").forEach((marker) => {
-      marker.addEventListener("pointerdown", () => {
+    // Xóa mọi hiệu ứng chạm còn sót lại, kể cả khi trình duyệt khôi phục
+    // trang từ bộ nhớ (Back/Forward Cache) sau khi người dùng quay lại.
+    const mapMarkers = document.querySelectorAll(".map-hotspots a");
+
+    function clearMarkerFeedback() {
+      mapMarkers.forEach((marker) => {
         if (marker._tapTimer) {
           clearTimeout(marker._tapTimer);
+          marker._tapTimer = null;
         }
         marker.classList.remove("is-tapped");
-        void marker.offsetWidth;
-        marker.classList.add("is-tapped");
+        marker.blur();
+      });
+    }
 
+    // Chỉ tạo hiệu ứng sáng ngắn khi chạm; không hiện ghi chú hoặc nhãn.
+    mapMarkers.forEach((marker) => {
+      marker.addEventListener("pointerdown", () => {
+        clearMarkerFeedback();
+        marker.classList.add("is-tapped");
         marker._tapTimer = setTimeout(() => {
           marker.classList.remove("is-tapped");
           marker._tapTimer = null;
         }, 700);
       });
+    });
+
+    // Dọn trạng thái trước khi rời trang và ngay khi quay lại trang.
+    window.addEventListener("pagehide", clearMarkerFeedback);
+    window.addEventListener("pageshow", clearMarkerFeedback);
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") {
+        clearMarkerFeedback();
+      }
     });
 
     function showMapZoom() {
