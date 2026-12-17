@@ -805,6 +805,60 @@
         font-size: 13px;
       }
     }
+
+    /* ==============================
+       HIỆU ỨNG BÀN TAY HƯỚNG DẪN CÁC CỘT MỐC
+       Bàn tay dùng tọa độ của hotspot nên tự căn chỉnh
+       theo kích thước sa bàn và cửa sổ phóng to.
+    ============================== */
+
+    .map-frame {
+      overflow: visible !important;
+    }
+
+    .map-frame > img {
+      border-radius: inherit;
+    }
+
+    .marker-guide-hand {
+      position: absolute;
+      z-index: 30;
+      display: block;
+      height: auto;
+      max-width: none;
+      opacity: 0;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-drag: none;
+      transform: scale(1);
+      transform-origin: 78% 92%;
+      transition:
+        left 0.9s cubic-bezier(0.22, 0.75, 0.25, 1),
+        top 0.9s cubic-bezier(0.22, 0.75, 0.25, 1),
+        opacity 0.25s ease;
+      filter: drop-shadow(0 3px 7px rgba(0, 20, 12, 0.45));
+      will-change: left, top, transform;
+    }
+
+    .marker-guide-hand.is-visible {
+      opacity: 1;
+      animation: markerHandPulse 1.25s ease-in-out infinite;
+    }
+
+    @keyframes markerHandPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.045); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .marker-guide-hand {
+        transition: opacity 0.2s ease;
+      }
+      .marker-guide-hand.is-visible {
+        animation: none;
+      }
+    }
+
   </style>
 </head>
 
@@ -1067,17 +1121,117 @@
       }
     });
 
+
+    /* ==============================
+       BÀN TAY DẪN HƯỚNG LẦN LƯỢT CÁC MỐC
+       Tọa độ đích lấy trực tiếp từ từng vùng hotspot.
+    ============================== */
+
+    function createMarkerHandGuide(frame) {
+      if (!frame) return null;
+
+      const targets = Array.from(frame.querySelectorAll(".map-hotspots a"));
+      if (!targets.length) return null;
+
+      const hand = document.createElement("img");
+      hand.className = "marker-guide-hand";
+      hand.src = "assets/hand-pointer.png";
+      hand.alt = "";
+      hand.setAttribute("aria-hidden", "true");
+      hand.draggable = false;
+      frame.appendChild(hand);
+
+      let currentIndex = 0;
+      let timer = null;
+      let running = false;
+
+      function positionAt(index) {
+        const target = targets[index];
+        if (!target) return;
+
+        const frameRect = frame.getBoundingClientRect();
+        const targetRect = target.getBoundingClientRect();
+
+        if (!frameRect.width || !frameRect.height) return;
+
+        // Bàn tay đủ rõ trên điện thoại nhưng không quá lớn trên máy tính.
+        const handWidth = Math.max(42, Math.min(108, frameRect.width * 0.095));
+        const handHeight = handWidth * (1160 / 1065);
+
+        // Tâm vòng sáng ở đầu ngón tay trùng với tâm vùng chạm của cột mốc.
+        const targetX = targetRect.left + targetRect.width / 2 - frameRect.left;
+        const targetY = targetRect.top + targetRect.height / 2 - frameRect.top;
+
+        hand.style.width = `${handWidth}px`;
+        hand.style.left = `${targetX - handWidth * 0.78}px`;
+        hand.style.top = `${targetY - handHeight * 0.92}px`;
+      }
+
+      function moveToCurrentTarget() {
+        if (!running) return;
+
+        positionAt(currentIndex);
+        hand.classList.add("is-visible");
+
+        // Dừng đủ lâu để người xem nhận ra từng cột mốc.
+        timer = window.setTimeout(() => {
+          currentIndex = (currentIndex + 1) % targets.length;
+          moveToCurrentTarget();
+        }, 1750);
+      }
+
+      function start() {
+        if (running) return;
+        running = true;
+        currentIndex = 0;
+        moveToCurrentTarget();
+      }
+
+      function stop() {
+        running = false;
+        if (timer !== null) {
+          window.clearTimeout(timer);
+          timer = null;
+        }
+        hand.classList.remove("is-visible");
+      }
+
+      function reposition() {
+        if (running) positionAt(currentIndex);
+      }
+
+      return { start, stop, reposition };
+    }
+
+    const normalMapFrame = document.querySelector("main .map-frame");
+    const zoomMapFrame = mapLightbox.querySelector(".map-frame");
+
+    const normalHandGuide = createMarkerHandGuide(normalMapFrame);
+    const zoomHandGuide = createMarkerHandGuide(zoomMapFrame);
+
+    // Bắt đầu hướng dẫn trên sa bàn thường.
+    if (normalHandGuide) normalHandGuide.start();
+
+    window.addEventListener("resize", () => {
+      if (normalHandGuide) normalHandGuide.reposition();
+      if (zoomHandGuide) zoomHandGuide.reposition();
+    });
+
     function showMapZoom() {
+      if (normalHandGuide) normalHandGuide.stop();
       mapLightbox.classList.add("active");
       mapLightbox.setAttribute("aria-hidden", "false");
       document.body.classList.add("map-lightbox-open");
+      if (zoomHandGuide) zoomHandGuide.start();
       closeMapZoom.focus();
     }
 
     function hideMapZoom() {
+      if (zoomHandGuide) zoomHandGuide.stop();
       mapLightbox.classList.remove("active");
       mapLightbox.setAttribute("aria-hidden", "true");
       document.body.classList.remove("map-lightbox-open");
+      if (normalHandGuide) normalHandGuide.start();
       openMapZoom.focus();
     }
 
